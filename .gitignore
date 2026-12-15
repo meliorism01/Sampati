@@ -1,0 +1,54 @@
+# --- Rust / Soroban ---
+target/
+**/target/
+.soroban/
+.stellar/
+
+# --- Node / Next.js (for upcoming web/) ---
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Env files (never commit secrets) ---
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+
+# --- OS / WSL / IDE noise ---
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+.vscode/
+.idea/
+
+# --- Logs ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Misc editor swap files ---
+*.swp
+
+# --- Claude Code personal settings (shared settings.json is fine to commit) ---
+.claude/settings.local.json
+# .mcp.json holds the Supabase PAT — local-only until we switch to env-var
+# substitution (`${SUPABASE_ACCESS_TOKEN}`) for team-shareable configs.
+.mcp.json
+
+# --- Claude Code project notes (kept local, not pushed to public repo) ---
+CLAUDE.md
+notes/
+web/public/reference.*
+
+# --- Local reference docs (specs, partner API references, playbooks) ---
+# The 3 existing tracked files in docs/ stay tracked (gitignore is not
+# retroactive). Any NEW file dropped under docs/ is local-only.
+docs/
