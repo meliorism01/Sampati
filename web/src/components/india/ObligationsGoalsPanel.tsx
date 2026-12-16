@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, type FormEvent } from "react";
 import { CalendarClock, CheckCircle2, Target } from "lucide-react";
@@ -132,35 +132,35 @@ export function ObligationsGoalsPanel({
         </div>
       )}
       {message && (
-        <div className="rounded-lg bg-[#eaf4ef] border border-[#b9decb] px-3.5 py-2.5 text-sm text-[#0d5c46]">
+        <div className="rounded-lg bg-[var(--sobre-accent-soft)] border border-[var(--sobre-primary)] px-3.5 py-2.5 text-sm text-[var(--sobre-accent)]">
           {message}
         </div>
       )}
 
-      <div className="bg-white border border-[#dfe5df] rounded-2xl overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#edf1ee] flex items-center justify-between">
+      <div className="bg-white border border-[var(--sobre-border)] rounded-2xl overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[var(--sobre-border)] flex items-center justify-between">
           <h3 className="font-semibold text-sm flex items-center gap-2">
-            <CalendarClock className="w-4 h-4 text-[#0d5c46]" /> Recurring Financial Obligations
+            <CalendarClock className="w-4 h-4 text-[var(--sobre-accent)]" /> Recurring Financial Obligations
           </h3>
-          <span className="text-xs text-[#56635c]">
+          <span className="text-xs text-[var(--sobre-text-2)]">
             Marked PAID only after payment reference confirmation
           </span>
         </div>
-        <div className="divide-y divide-[#edf1ee]">
+        <div className="divide-y divide-[var(--sobre-border)]">
           {data.obligations.map((ob) => (
             <div key={ob.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="font-medium text-sm">{ob.title}</div>
-                <div className="text-xs text-[#56635c]">
-                  {ob.obligation_type} • {ob.frequency} • Due {formatIstDate(ob.next_due_date)}
-                  {ob.envelope_name ? ` • Envelope: ${ob.envelope_name}` : ""}
+                <div className="text-xs text-[var(--sobre-text-2)]">
+                  {ob.obligation_type} â€¢ {ob.frequency} â€¢ Due {formatIstDate(ob.next_due_date)}
+                  {ob.envelope_name ? ` â€¢ Envelope: ${ob.envelope_name}` : ""}
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <span className="font-mono text-sm font-semibold">
+                <span className="tabular text-sm font-semibold">
                   {formatMinor(ob.expected_amount_minor, "INR")}
                 </span>
-                <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-[#f1f5f2] text-[#334139]">
+                <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-[var(--sobre-surface-alt)] text-[var(--sobre-text-2)]">
                   {ob.status}
                 </span>
                 {data.membership.canSpend && ob.status !== "PAID" && (
@@ -170,7 +170,7 @@ export function ObligationsGoalsPanel({
                       setPayingId(ob.id);
                       if (ob.envelope_id) setPayEnvId(ob.envelope_id);
                     }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#0d5c46] text-white text-xs"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[var(--sobre-primary)] text-white text-xs"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" /> Confirm Paid
                   </button>
@@ -183,7 +183,7 @@ export function ObligationsGoalsPanel({
         {payingId && (
           <form
             onSubmit={confirmPayment}
-            className="bg-[#f7f9f7] border-t border-[#dfe5df] p-4 flex flex-col sm:flex-row gap-3 items-end"
+            className="bg-[var(--sobre-surface-alt)] border-t border-[var(--sobre-border)] p-4 flex flex-col sm:flex-row gap-3 items-end"
           >
             <div className="flex-1 w-full">
               <label className="block text-xs font-medium mb-1">
@@ -195,7 +195,7 @@ export function ObligationsGoalsPanel({
                 value={payRef}
                 onChange={(e) => setPayRef(e.target.value)}
                 placeholder="e.g. BBPS/20261216991"
-                className="w-full px-3 py-2 text-sm rounded-lg border border-[#cfd8d2] bg-white"
+                className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)] bg-white"
               />
             </div>
             <div className="w-full sm:w-56">
@@ -203,7 +203,7 @@ export function ObligationsGoalsPanel({
               <select
                 value={payEnvId}
                 onChange={(e) => setPayEnvId(e.target.value)}
-                className="w-full px-3 py-2 text-sm rounded-lg border border-[#cfd8d2] bg-white"
+                className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)] bg-white"
               >
                 {data.envelopes.map((e) => (
                   <option key={e.id} value={e.id}>
@@ -216,14 +216,14 @@ export function ObligationsGoalsPanel({
               <button
                 type="submit"
                 disabled={busy}
-                className="px-4 py-2 rounded-lg bg-[#0d5c46] text-white text-sm font-medium"
+                className="px-4 py-2 rounded-lg bg-[var(--sobre-primary)] text-white text-sm font-medium"
               >
                 Post Payment
               </button>
               <button
                 type="button"
                 onClick={() => setPayingId(null)}
-                className="px-3 py-2 rounded-lg border border-[#cfd8d2] text-sm"
+                className="px-3 py-2 rounded-lg border border-[var(--sobre-border-strong)] text-sm"
               >
                 Cancel
               </button>
@@ -235,7 +235,7 @@ export function ObligationsGoalsPanel({
       {data.membership.canAllocate && (
         <form
           onSubmit={addObligation}
-          className="bg-white border border-[#dfe5df] rounded-2xl p-5 grid sm:grid-cols-6 gap-3 items-end"
+          className="bg-white border border-[var(--sobre-border)] rounded-2xl p-5 grid sm:grid-cols-6 gap-3 items-end"
         >
           <div className="sm:col-span-2">
             <label className="block text-xs font-medium mb-1">New Recurring Bill / EMI</label>
@@ -245,7 +245,7 @@ export function ObligationsGoalsPanel({
               value={obTitle}
               onChange={(e) => setObTitle(e.target.value)}
               placeholder="e.g. Tata Power Electricity"
-              className="w-full px-3 py-2 text-sm rounded-lg border border-[#cfd8d2]"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)]"
             />
           </div>
           <div>
@@ -253,7 +253,7 @@ export function ObligationsGoalsPanel({
             <select
               value={obType}
               onChange={(e) => setObType(e.target.value)}
-              className="w-full px-2.5 py-2 text-sm rounded-lg border border-[#cfd8d2] bg-white"
+              className="w-full px-2.5 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)] bg-white"
             >
               <option value="ELECTRICITY">Electricity</option>
               <option value="WATER">Water</option>
@@ -274,7 +274,7 @@ export function ObligationsGoalsPanel({
               required
               value={obAmount}
               onChange={(e) => setObAmount(e.target.value)}
-              className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[#cfd8d2]"
+              className="w-full px-3 py-2 text-sm tabular rounded-lg border border-[var(--sobre-border-strong)]"
             />
           </div>
           <div>
@@ -284,22 +284,22 @@ export function ObligationsGoalsPanel({
               required
               value={obDueDate}
               onChange={(e) => setObDueDate(e.target.value)}
-              className="w-full px-2.5 py-2 text-sm rounded-lg border border-[#cfd8d2]"
+              className="w-full px-2.5 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)]"
             />
           </div>
           <button
             type="submit"
             disabled={busy}
-            className="py-2 px-4 rounded-lg bg-[#111a15] text-white text-sm font-medium"
+            className="py-2 px-4 rounded-lg bg-[var(--sobre-text-1)] text-white text-sm font-medium"
           >
             Add Schedule
           </button>
         </form>
       )}
 
-      <div className="bg-white border border-[#dfe5df] rounded-2xl p-5 space-y-4">
+      <div className="bg-white border border-[var(--sobre-border)] rounded-2xl p-5 space-y-4">
         <h3 className="font-semibold text-sm flex items-center gap-2">
-          <Target className="w-4 h-4 text-[#0d5c46]" /> Shared Financial Goals
+          <Target className="w-4 h-4 text-[var(--sobre-accent)]" /> Shared Financial Goals
         </h3>
         <div className="grid sm:grid-cols-2 gap-4">
           {data.goals.map((g) => {
@@ -307,15 +307,15 @@ export function ObligationsGoalsPanel({
             const tgt = BigInt(g.target_amount_minor);
             const pct = tgt > 0n ? Math.min(100, Number((cur * 100n) / tgt)) : 0;
             return (
-              <div key={g.id} className="rounded-xl border border-[#e3e9e4] p-4 space-y-2">
+              <div key={g.id} className="rounded-xl border border-[var(--sobre-border)] p-4 space-y-2">
                 <div className="flex justify-between items-center">
                   <span className="font-medium text-sm">{g.title}</span>
-                  <span className="text-xs font-mono text-[#0d5c46]">{pct}%</span>
+                  <span className="text-xs tabular text-[var(--sobre-accent)]">{pct}%</span>
                 </div>
-                <div className="h-2 rounded-full bg-[#eef2ef] overflow-hidden">
-                  <div className="h-full bg-[#0d5c46]" style={{ width: `${pct}%` }} />
+                <div className="h-2 rounded-full bg-[var(--sobre-surface-alt)] overflow-hidden">
+                  <div className="h-full bg-[var(--sobre-primary)]" style={{ width: `${pct}%` }} />
                 </div>
-                <div className="flex justify-between text-xs text-[#56635c] font-mono">
+                <div className="flex justify-between text-xs text-[var(--sobre-text-2)] tabular">
                   <span>{formatMinor(cur, "INR")}</span>
                   <span>Target: {formatMinor(tgt, "INR")}</span>
                 </div>
@@ -332,7 +332,7 @@ export function ObligationsGoalsPanel({
               value={goalTitle}
               onChange={(e) => setGoalTitle(e.target.value)}
               placeholder="New Goal (e.g. Parents Annual Health Insurance)"
-              className="flex-1 px-3 py-2 text-sm rounded-lg border border-[#cfd8d2]"
+              className="flex-1 px-3 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)]"
             />
             <input
               type="text"
@@ -340,12 +340,12 @@ export function ObligationsGoalsPanel({
               value={goalTarget}
               onChange={(e) => setGoalTarget(e.target.value)}
               placeholder="Target INR"
-              className="w-full sm:w-40 px-3 py-2 text-sm font-mono rounded-lg border border-[#cfd8d2]"
+              className="w-full sm:w-40 px-3 py-2 text-sm tabular rounded-lg border border-[var(--sobre-border-strong)]"
             />
             <select
               value={goalEnvId}
               onChange={(e) => setGoalEnvId(e.target.value)}
-              className="w-full sm:w-48 px-3 py-2 text-sm rounded-lg border border-[#cfd8d2] bg-white"
+              className="w-full sm:w-48 px-3 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)] bg-white"
             >
               {data.envelopes.map((e) => (
                 <option key={e.id} value={e.id}>
@@ -356,7 +356,7 @@ export function ObligationsGoalsPanel({
             <button
               type="submit"
               disabled={busy}
-              className="px-4 py-2 rounded-lg bg-[#0d5c46] text-white text-sm font-medium shrink-0"
+              className="px-4 py-2 rounded-lg bg-[var(--sobre-primary)] text-white text-sm font-medium shrink-0"
             >
               Add Goal
             </button>
@@ -366,3 +366,4 @@ export function ObligationsGoalsPanel({
     </div>
   );
 }
+

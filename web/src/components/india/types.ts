@@ -222,6 +222,33 @@ export function formatMinor(minorStr: string | number | bigint, currency = "INR"
   return `${neg ? "-" : ""}${sym}${grouped}.${frac}`;
 }
 
+export function formatMinorParts(
+  minorStr: string | number | bigint,
+  currency = "INR",
+): { prefix: string; whole: string; cents: string } {
+  const raw = typeof minorStr === "bigint" ? minorStr : BigInt(String(minorStr || "0"));
+  const neg = raw < 0n;
+  const abs = neg ? -raw : raw;
+  const wholeDigits = (abs / 100n).toString();
+  const frac = (abs % 100n).toString().padStart(2, "0");
+
+  let grouped = wholeDigits;
+  if (currency === "INR" && wholeDigits.length > 3) {
+    const last3 = wholeDigits.slice(-3);
+    const rest = wholeDigits.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+    grouped = `${rest},${last3}`;
+  } else {
+    grouped = wholeDigits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  const sym = currency === "INR" ? "₹" : currency === "USD" ? "$" : `${currency} `;
+  return {
+    prefix: `${neg ? "-" : ""}${sym}`,
+    whole: grouped,
+    cents: frac,
+  };
+}
+
 export function formatIstDate(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;

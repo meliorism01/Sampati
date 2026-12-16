@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { CheckCircle2, FileSearch, Sparkles, Upload } from "lucide-react";
@@ -215,30 +215,30 @@ export function AiAssistantPanel({
         </div>
       )}
       {message && (
-        <div className="rounded-lg bg-[#eaf4ef] border border-[#b9decb] px-3.5 py-2.5 text-sm text-[#0d5c46]">
+        <div className="rounded-lg bg-[var(--sobre-accent-soft)] border border-[var(--sobre-primary)] px-3.5 py-2.5 text-sm text-[var(--sobre-accent)]">
           {message}
         </div>
       )}
 
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Receipt OCR */}
-        <div className="bg-white border border-[#dfe5df] rounded-2xl p-5 space-y-4">
+        <div className="bg-white border border-[var(--sobre-border)] rounded-2xl p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="font-semibold text-base flex items-center gap-2">
-              <FileSearch className="w-4 h-4 text-[#0d5c46]" /> Indian GST Receipt Scanner
+              <FileSearch className="w-4 h-4 text-[var(--sobre-accent)]" /> Indian GST Receipt Scanner
             </h3>
-            <span className="text-[11px] bg-[#eaf4ef] text-[#0d5c46] px-2 py-0.5 rounded font-medium">
+            <span className="text-[11px] bg-[var(--sobre-accent-soft)] text-[var(--sobre-accent)] px-2 py-0.5 rounded font-medium">
               Qwen3-VL-2B-Instruct
             </span>
           </div>
-          <p className="text-xs text-[#56635c]">
+          <p className="text-xs text-[var(--sobre-text-2)]">
             Extracts merchant, GSTIN, CGST/SGST/IGST, line items, and envelope suggestion.
             Duplicate receipts (SHA-256) are rejected and nothing posts to the ledger until you
             confirm.
           </p>
 
-          <label className="flex items-center justify-center gap-2 border-2 border-dashed border-[#cfd8d2] hover:border-[#0d5c46] rounded-xl p-5 cursor-pointer text-sm text-[#334139] transition">
-            <Upload className="w-4 h-4 text-[#0d5c46]" />
+          <label className="flex items-center justify-center gap-2 border-2 border-dashed border-[var(--sobre-border-strong)] hover:border-[var(--sobre-primary)] rounded-xl p-5 cursor-pointer text-sm text-[var(--sobre-text-2)] transition">
+            <Upload className="w-4 h-4 text-[var(--sobre-accent)]" />
             <span>{scanBusy ? "Running Qwen3-VL OCR..." : "Upload Indian Receipt Image (PNG/JPG)"}</span>
             <input
               type="file"
@@ -250,21 +250,21 @@ export function AiAssistantPanel({
           </label>
 
           {scanResult && (
-            <form onSubmit={confirmReceiptToLedger} className="rounded-xl bg-[#f7f9f7] border border-[#dce4de] p-4 space-y-3">
+            <form onSubmit={confirmReceiptToLedger} className="rounded-xl bg-[var(--sobre-surface-alt)] border border-[var(--sobre-border)] p-4 space-y-3">
               <div className="flex justify-between text-xs">
-                <span className="font-semibold text-[#0d3b2e]">
+                <span className="font-semibold text-[var(--sobre-text-1)]">
                   Status: {scanResult.status} (Ledger Posted: {String(scanResult.ledgerPosted)})
                 </span>
-                <span className="font-mono text-[#56635c]">
-                  Confidence: {(scanResult.extracted.confidence * 100).toFixed(0)}% •{" "}
+                <span className="tabular text-[var(--sobre-text-2)]">
+                  Confidence: {(scanResult.extracted.confidence * 100).toFixed(0)}% â€¢{" "}
                   {scanResult.extracted.latency_ms}ms
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs">
-                <div>GSTIN: <span className="font-mono">{scanResult.extracted.gstin || "N/A"}</span></div>
-                <div>Invoice: <span className="font-mono">{scanResult.extracted.invoice_number || "N/A"}</span></div>
-                <div>CGST: <span className="font-mono">{scanResult.extracted.cgst || "0.00"}</span></div>
-                <div>SGST: <span className="font-mono">{scanResult.extracted.sgst || "0.00"}</span></div>
+                <div>GSTIN: <span className="tabular">{scanResult.extracted.gstin || "N/A"}</span></div>
+                <div>Invoice: <span className="tabular">{scanResult.extracted.invoice_number || "N/A"}</span></div>
+                <div>CGST: <span className="tabular">{scanResult.extracted.cgst || "0.00"}</span></div>
+                <div>SGST: <span className="tabular">{scanResult.extracted.sgst || "0.00"}</span></div>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <input
@@ -273,7 +273,7 @@ export function AiAssistantPanel({
                   value={confirmMerchant}
                   onChange={(e) => setConfirmMerchant(e.target.value)}
                   placeholder="Merchant Name"
-                  className="px-2.5 py-1.5 text-sm rounded border border-[#cfd8d2] bg-white"
+                  className="px-2.5 py-1.5 text-sm rounded border border-[var(--sobre-border-strong)] bg-white"
                 />
                 <input
                   type="text"
@@ -281,13 +281,13 @@ export function AiAssistantPanel({
                   value={confirmAmount}
                   onChange={(e) => setConfirmAmount(e.target.value)}
                   placeholder="Total INR"
-                  className="px-2.5 py-1.5 text-sm font-mono rounded border border-[#cfd8d2] bg-white"
+                  className="px-2.5 py-1.5 text-sm tabular rounded border border-[var(--sobre-border-strong)] bg-white"
                 />
               </div>
               <select
                 value={confirmEnvId}
                 onChange={(e) => setConfirmEnvId(e.target.value)}
-                className="w-full px-2.5 py-1.5 text-sm rounded border border-[#cfd8d2] bg-white"
+                className="w-full px-2.5 py-1.5 text-sm rounded border border-[var(--sobre-border-strong)] bg-white"
               >
                 {data.envelopes.map((env) => (
                   <option key={env.id} value={env.id}>
@@ -298,7 +298,7 @@ export function AiAssistantPanel({
               <button
                 type="submit"
                 disabled={scanBusy}
-                className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[#0d5c46] text-white text-sm font-medium"
+                className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[var(--sobre-primary)] text-white text-sm font-medium"
               >
                 <CheckCircle2 className="w-4 h-4" /> Confirm &amp; Post to Ledger
               </button>
@@ -307,12 +307,12 @@ export function AiAssistantPanel({
         </div>
 
         {/* Natural-Language NRI Intent Assistant */}
-        <div className="bg-white border border-[#dfe5df] rounded-2xl p-5 space-y-4">
+        <div className="bg-white border border-[var(--sobre-border)] rounded-2xl p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="font-semibold text-base flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#0d5c46]" /> NRI Intent Verification Assistant
+              <Sparkles className="w-4 h-4 text-[var(--sobre-accent)]" /> NRI Intent Verification Assistant
             </h3>
-            <span className="text-[11px] bg-[#f1f5f2] text-[#334139] px-2 py-0.5 rounded font-medium">
+            <span className="text-[11px] bg-[var(--sobre-surface-alt)] text-[var(--sobre-text-2)] px-2 py-0.5 rounded font-medium">
               Human-in-the-Loop
             </span>
           </div>
@@ -320,15 +320,15 @@ export function AiAssistantPanel({
           <div className="flex flex-wrap gap-1.5">
             {[
               "How much did my family spend on healthcare this month?",
-              "Show all expenses above ₹2,000",
-              "Allocate ₹5,000 for Groceries",
+              "Show all expenses above â‚¹2,000",
+              "Allocate â‚¹5,000 for Groceries",
               "How much money is left for Education?",
             ].map((sample) => (
               <button
                 key={sample}
                 type="button"
                 onClick={() => setInstruction(sample)}
-                className="text-[11px] px-2.5 py-1 rounded-full bg-[#f4f7f5] hover:bg-[#e5eee9] border border-[#dce4de] text-[#2c3a33]"
+                className="text-[11px] px-2.5 py-1 rounded-full bg-[var(--sobre-surface-alt)] hover:bg-[#e5eee9] border border-[var(--sobre-border)] text-[#2c3a33]"
               >
                 {sample}
               </button>
@@ -341,34 +341,34 @@ export function AiAssistantPanel({
               value={instruction}
               onChange={(e) => setInstruction(e.target.value)}
               placeholder="Ask about spending or prepare an envelope allocation..."
-              className="w-full px-3 py-2 text-sm rounded-xl border border-[#cfd8d2]"
+              className="w-full px-3 py-2 text-sm rounded-xl border border-[var(--sobre-border-strong)]"
             />
             <button
               type="submit"
               disabled={intentBusy}
-              className="w-full py-2 rounded-lg bg-[#111a15] text-white text-sm font-medium"
+              className="w-full py-2 rounded-lg bg-[var(--sobre-text-1)] text-white text-sm font-medium"
             >
               {intentBusy ? "Evaluating Intent..." : "Parse & Validate Intent"}
             </button>
           </form>
 
           {intentRes && (
-            <div className="rounded-xl bg-[#f7f9f7] border border-[#dce4de] p-4 space-y-2.5 text-xs">
+            <div className="rounded-xl bg-[var(--sobre-surface-alt)] border border-[var(--sobre-border)] p-4 space-y-2.5 text-xs">
               <div className="flex justify-between">
-                <span className="font-semibold text-[#0d5c46]">
+                <span className="font-semibold text-[var(--sobre-accent)]">
                   Intent: {intentRes.parsedIntent.intent}
                 </span>
-                <span className="font-mono text-[#56635c]">
+                <span className="tabular text-[var(--sobre-text-2)]">
                   {intentRes.parsedIntent.latency_ms}ms
                 </span>
               </div>
-              <p className="text-sm text-[#111a15]">{intentRes.answerText}</p>
+              <p className="text-sm text-[var(--sobre-text-1)]">{intentRes.answerText}</p>
               {intentRes.validation.executableAction && intentRes.validation.proposedAction && (
                 <button
                   type="button"
                   disabled={intentBusy}
                   onClick={executeConfirmedAction}
-                  className="w-full py-2 rounded-lg bg-[#0d5c46] text-white text-sm font-medium"
+                  className="w-full py-2 rounded-lg bg-[var(--sobre-primary)] text-white text-sm font-medium"
                 >
                   Confirm &amp; Execute Action
                 </button>
@@ -379,25 +379,25 @@ export function AiAssistantPanel({
       </div>
 
       {/* Receipt History */}
-      <div className="bg-white border border-[#dfe5df] rounded-2xl overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#edf1ee]">
+      <div className="bg-white border border-[var(--sobre-border)] rounded-2xl overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[var(--sobre-border)]">
           <h3 className="font-semibold text-sm">Scanned Indian Receipts ({data.receipts.length})</h3>
         </div>
-        <div className="divide-y divide-[#edf1ee]">
+        <div className="divide-y divide-[var(--sobre-border)]">
           {data.receipts.map((r) => (
             <div key={r.id} className="p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div>
                 <div className="font-medium text-sm">{r.merchant_name || "Unparsed Merchant"}</div>
-                <div className="text-[#56635c]">
-                  GSTIN: {r.gstin || "None"} • Model: {r.extraction_model} •{" "}
+                <div className="text-[var(--sobre-text-2)]">
+                  GSTIN: {r.gstin || "None"} â€¢ Model: {r.extraction_model} â€¢{" "}
                   {r.suggested_category || "Other"}
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <span className="font-mono font-semibold text-sm">
+                <span className="tabular font-semibold text-sm">
                   {r.total_amount_minor ? formatMinor(r.total_amount_minor, "INR") : "N/A"}
                 </span>
-                <span className="px-2 py-0.5 rounded bg-[#eaf4ef] text-[#0d5c46] font-medium">
+                <span className="px-2 py-0.5 rounded bg-[var(--sobre-accent-soft)] text-[var(--sobre-accent)] font-medium">
                   {r.status}
                 </span>
               </div>
@@ -408,3 +408,4 @@ export function AiAssistantPanel({
     </div>
   );
 }
+

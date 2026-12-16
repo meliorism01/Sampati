@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Lock, Mail, ShieldCheck } from "lucide-react";
+import { SiteHeader } from "@/components/sobre/SiteHeader";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -43,106 +44,178 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f6f7f5] text-[#111915] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md bg-white border border-[#dfe5df] rounded-2xl p-8 shadow-sm">
-        <div className="flex items-center justify-between mb-6">
-          <Link href="/" className="text-xl font-semibold tracking-tight text-[#0d3b2e]">
-            Sobre <span className="text-xs font-normal text-[#56635c] ml-1">India NRI</span>
+    <div className="sobre-app">
+      <SiteHeader
+        variant="landing"
+        right={
+          <Link href="/auth/register" className="sobre-btn-nav sobre-btn-nav-soft">
+            Create account
           </Link>
-          <span className="inline-flex items-center gap-1 text-xs font-medium bg-[#eaf4ef] text-[#0d5c46] px-2.5 py-1 rounded-full">
-            <ShieldCheck className="w-3.5 h-3.5" /> Local Postgres Auth
-          </span>
-        </div>
+        }
+      />
 
-        <h1 className="text-2xl font-semibold mb-1">Sign in to your household</h1>
-        <p className="text-sm text-[#56635c] mb-6">
-          Access your NRI remittance dashboard, INR envelopes, and family expense ledger.
-        </p>
-
-        <div className="mb-6 rounded-xl bg-[#f4f7f5] border border-[#dce4de] p-3.5">
-          <p className="text-xs font-medium text-[#2c3a33] mb-2">
-            Seeded Local Demo Accounts (Password: <code className="font-mono">SobreDemo@2026</code>)
-          </p>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => fillDemo("arjun.sharma@sobre.in")}
-              className="text-left text-xs px-3 py-2 rounded-lg bg-white border border-[#d4ddd6] hover:border-[#0d5c46] transition"
+      <main className="flex-1 flex items-center justify-center px-4 py-12">
+        <div
+          className="sobre-card-flat w-full max-w-md"
+          style={{ padding: "32px 28px", borderRadius: 16, boxShadow: "var(--sobre-shadow-sm)" }}
+        >
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <span className="sobre-label" style={{ color: "var(--sobre-accent)" }}>
+              India NRI Workspace
+            </span>
+            <span
+              className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full"
+              style={{
+                background: "var(--sobre-accent-soft)",
+                color: "var(--sobre-accent)",
+              }}
             >
-              <div className="font-semibold text-[#0d3b2e]">Arjun Sharma</div>
-              <div className="text-[#56635c]">NRI Sender (US)</div>
-            </button>
-            <button
-              type="button"
-              onClick={() => fillDemo("meera.sharma@sobre.in")}
-              className="text-left text-xs px-3 py-2 rounded-lg bg-white border border-[#d4ddd6] hover:border-[#0d5c46] transition"
-            >
-              <div className="font-semibold text-[#0d3b2e]">Meera Sharma</div>
-              <div className="text-[#56635c]">Recipient (Bengaluru)</div>
-            </button>
-          </div>
-        </div>
-
-        {error && (
-          <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-3 py-2.5 text-sm text-red-700">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium mb-1.5" htmlFor="email">
-              Email address
-            </label>
-            <div className="relative">
-              <Mail className="w-4 h-4 text-[#6d7b73] absolute left-3 top-3" />
-              <input
-                id="email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="arjun.sharma@sobre.in"
-                className="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg border border-[#cfd8d2] focus:outline-none focus:border-[#0d5c46]"
-              />
-            </div>
+              <ShieldCheck className="w-3.5 h-3.5" /> PostgreSQL Auth
+            </span>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium mb-1.5" htmlFor="password">
-              Password
-            </label>
-            <div className="relative">
-              <Lock className="w-4 h-4 text-[#6d7b73] absolute left-3 top-3" />
-              <input
-                id="password"
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg border border-[#cfd8d2] focus:outline-none focus:border-[#0d5c46]"
-              />
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-2 bg-[#0d5c46] hover:bg-[#094736] text-white font-medium py-2.5 px-4 rounded-lg text-sm transition disabled:opacity-60"
+          <h1
+            className="font-serif"
+            style={{ fontSize: 28, lineHeight: 1.15, marginBottom: 8 }}
           >
-            {loading ? "Signing in..." : "Sign in"}
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </form>
+            Sign in to your Sobre
+          </h1>
+          <p style={{ fontSize: 14, color: "var(--sobre-text-2)", marginBottom: 22 }}>
+            Access your NRI remittance dashboard, 14 INR envelopes, and shared household ledger.
+          </p>
 
-        <p className="mt-6 text-center text-sm text-[#56635c]">
-          New to Sobre India?{" "}
-          <Link href="/auth/register" className="text-[#0d5c46] font-medium hover:underline">
-            Create an account
-          </Link>
-        </p>
-      </div>
-    </main>
+          <div
+            className="mb-6 rounded-xl p-3.5"
+            style={{
+              background: "var(--sobre-surface-alt)",
+              border: "1px solid var(--sobre-border)",
+            }}
+          >
+            <p
+              className="text-xs font-semibold mb-2"
+              style={{ color: "var(--sobre-text-2)" }}
+            >
+              Seeded Local Demo Accounts (Password: <code className="tabular">SobreDemo@2026</code>)
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => fillDemo("arjun.sharma@sobre.in")}
+                className="text-left text-xs px-3 py-2 rounded-lg transition"
+                style={{
+                  background: "var(--sobre-surface)",
+                  border: "1px solid var(--sobre-border)",
+                }}
+              >
+                <div className="font-semibold" style={{ color: "var(--sobre-accent)" }}>
+                  Arjun Sharma
+                </div>
+                <div style={{ color: "var(--sobre-text-2)" }}>NRI Sender (US)</div>
+              </button>
+              <button
+                type="button"
+                onClick={() => fillDemo("meera.sharma@sobre.in")}
+                className="text-left text-xs px-3 py-2 rounded-lg transition"
+                style={{
+                  background: "var(--sobre-surface)",
+                  border: "1px solid var(--sobre-border)",
+                }}
+              >
+                <div className="font-semibold" style={{ color: "var(--sobre-accent)" }}>
+                  Meera Sharma
+                </div>
+                <div style={{ color: "var(--sobre-text-2)" }}>Recipient (Bengaluru)</div>
+              </button>
+            </div>
+          </div>
+
+          {error && (
+            <div
+              role="alert"
+              className="mb-4 rounded-lg px-3 py-2.5 text-sm"
+              style={{
+                background: "var(--sobre-danger-soft, #fdecec)",
+                border: "1px solid var(--sobre-danger)",
+                color: "var(--sobre-danger)",
+              }}
+            >
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium mb-1.5" htmlFor="email">
+                Email address
+              </label>
+              <div className="relative">
+                <Mail
+                  className="w-4 h-4 absolute left-3 top-3"
+                  style={{ color: "var(--sobre-text-3)" }}
+                />
+                <input
+                  id="email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="arjun.sharma@sobre.in"
+                  className="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg"
+                  style={{
+                    border: "1px solid var(--sobre-border-strong)",
+                    background: "var(--sobre-surface)",
+                  }}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-1.5" htmlFor="password">
+                Password
+              </label>
+              <div className="relative">
+                <Lock
+                  className="w-4 h-4 absolute left-3 top-3"
+                  style={{ color: "var(--sobre-text-3)" }}
+                />
+                <input
+                  id="password"
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg"
+                  style={{
+                    border: "1px solid var(--sobre-border-strong)",
+                    background: "var(--sobre-surface)",
+                  }}
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="sobre-btn sobre-btn-primary w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-medium"
+              style={{ borderRadius: "var(--r-btn)" }}
+            >
+              {loading ? "Signing in..." : "Sign in"}
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </form>
+
+          <p className="mt-6 text-center text-sm" style={{ color: "var(--sobre-text-2)" }}>
+            New to Sobre India?{" "}
+            <Link
+              href="/auth/register"
+              style={{ color: "var(--sobre-accent)", fontWeight: 600 }}
+            >
+              Create an account
+            </Link>
+          </p>
+        </div>
+      </main>
+    </div>
   );
 }

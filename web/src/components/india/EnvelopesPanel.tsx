@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, type FormEvent } from "react";
 import { ArrowLeftRight, Lock, PlusCircle, Receipt, Unlock } from "lucide-react";
@@ -184,7 +184,7 @@ export function EnvelopesPanel({
         </div>
       )}
       {message && (
-        <div className="rounded-lg bg-[#eaf4ef] border border-[#b9decb] px-3.5 py-2.5 text-sm text-[#0d5c46]">
+        <div className="rounded-lg bg-[var(--sobre-accent-soft)] border border-[var(--sobre-primary)] px-3.5 py-2.5 text-sm text-[var(--sobre-accent)]">
           {message}
         </div>
       )}
@@ -199,12 +199,12 @@ export function EnvelopesPanel({
           return (
             <div
               key={env.id}
-              className="bg-white border border-[#dfe5df] rounded-2xl p-4 flex flex-col justify-between space-y-3"
+              className="bg-white border border-[var(--sobre-border)] rounded-2xl p-4 flex flex-col justify-between space-y-3"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="font-semibold text-sm text-[#111a15]">{env.name}</div>
-                  <div className="text-[11px] text-[#56635c]">{env.category}</div>
+                  <div className="font-semibold text-sm text-[var(--sobre-text-1)]">{env.name}</div>
+                  <div className="text-[11px] text-[var(--sobre-text-2)]">{env.category}</div>
                 </div>
                 {data.membership.canAllocate && (
                   <button
@@ -214,7 +214,7 @@ export function EnvelopesPanel({
                     className={`inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium border ${
                       env.is_locked
                         ? "bg-amber-50 border-amber-300 text-amber-800"
-                        : "bg-[#f6f8f6] border-[#d8e0da] text-[#45544c]"
+                        : "bg-[var(--sobre-surface-alt)] border-[var(--sobre-border)] text-[var(--sobre-text-2)]"
                     }`}
                   >
                     {env.is_locked ? (
@@ -231,16 +231,16 @@ export function EnvelopesPanel({
               </div>
 
               <div>
-                <div className="text-xl font-semibold font-mono text-[#0d3b2e]">
+                <div className="text-xl font-semibold tabular text-[var(--sobre-text-1)]">
                   {formatMinor(bal, "INR")}
                 </div>
-                <div className="flex justify-between text-[11px] text-[#56635c] mt-1">
+                <div className="flex justify-between text-[11px] text-[var(--sobre-text-2)] mt-1">
                   <span>Spent this month: {formatMinor(spent, "INR")}</span>
                   <span>Budget: {formatMinor(budget, "INR")}</span>
                 </div>
-                <div className="h-1.5 rounded-full bg-[#eef2ef] mt-1.5 overflow-hidden">
+                <div className="h-1.5 rounded-full bg-[var(--sobre-surface-alt)] mt-1.5 overflow-hidden">
                   <div
-                    className={`h-full rounded-full ${utilPct >= 90 ? "bg-amber-600" : "bg-[#0d5c46]"}`}
+                    className={`h-full rounded-full ${utilPct >= 90 ? "bg-amber-600" : "bg-[var(--sobre-primary)]"}`}
                     style={{ width: `${utilPct}%` }}
                   />
                 </div>
@@ -254,21 +254,21 @@ export function EnvelopesPanel({
         {data.membership.canAllocate && (
           <form
             onSubmit={handleAllocate}
-            className="bg-white border border-[#dfe5df] rounded-2xl p-5 space-y-3"
+            className="bg-white border border-[var(--sobre-border)] rounded-2xl p-5 space-y-3"
           >
             <h3 className="font-semibold text-sm flex items-center gap-1.5">
-              <PlusCircle className="w-4 h-4 text-[#0d5c46]" /> Allocate from INR Pool
+              <PlusCircle className="w-4 h-4 text-[var(--sobre-accent)]" /> Allocate from INR Pool
             </h3>
-            <div className="text-xs text-[#56635c]">
+            <div className="text-xs text-[var(--sobre-text-2)]">
               Available Pool:{" "}
-              <span className="font-mono font-semibold text-[#111a15]">
+              <span className="tabular font-semibold text-[var(--sobre-text-1)]">
                 {formatMinor(data.summary.unallocatedPoolMinor, "INR")}
               </span>
             </div>
             <select
               value={allocEnvId}
               onChange={(e) => setAllocEnvId(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-lg border border-[#cfd8d2] bg-white"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)] bg-white"
             >
               {data.envelopes.map((e) => (
                 <option key={e.id} value={e.id}>
@@ -282,19 +282,19 @@ export function EnvelopesPanel({
               value={allocAmount}
               onChange={(e) => setAllocAmount(e.target.value)}
               placeholder="Amount (INR)"
-              className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[#cfd8d2]"
+              className="w-full px-3 py-2 text-sm tabular rounded-lg border border-[var(--sobre-border-strong)]"
             />
             <input
               type="text"
               value={allocNote}
               onChange={(e) => setAllocNote(e.target.value)}
               placeholder="Note (optional)"
-              className="w-full px-3 py-2 text-sm rounded-lg border border-[#cfd8d2]"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)]"
             />
             <button
               type="submit"
               disabled={busy}
-              className="w-full py-2 rounded-lg bg-[#0d5c46] text-white text-sm font-medium"
+              className="w-full py-2 rounded-lg bg-[var(--sobre-primary)] text-white text-sm font-medium"
             >
               Allocate INR
             </button>
@@ -304,15 +304,15 @@ export function EnvelopesPanel({
         {data.membership.canAllocate && (
           <form
             onSubmit={handleTransfer}
-            className="bg-white border border-[#dfe5df] rounded-2xl p-5 space-y-3"
+            className="bg-white border border-[var(--sobre-border)] rounded-2xl p-5 space-y-3"
           >
             <h3 className="font-semibold text-sm flex items-center gap-1.5">
-              <ArrowLeftRight className="w-4 h-4 text-[#0d5c46]" /> Transfer Between Envelopes
+              <ArrowLeftRight className="w-4 h-4 text-[var(--sobre-accent)]" /> Transfer Between Envelopes
             </h3>
             <select
               value={fromEnvId}
               onChange={(e) => setFromEnvId(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-lg border border-[#cfd8d2] bg-white"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)] bg-white"
             >
               {data.envelopes.map((e) => (
                 <option key={e.id} value={e.id}>
@@ -323,7 +323,7 @@ export function EnvelopesPanel({
             <select
               value={toEnvId}
               onChange={(e) => setToEnvId(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-lg border border-[#cfd8d2] bg-white"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)] bg-white"
             >
               {data.envelopes.map((e) => (
                 <option key={e.id} value={e.id}>
@@ -337,12 +337,12 @@ export function EnvelopesPanel({
               value={transferAmount}
               onChange={(e) => setTransferAmount(e.target.value)}
               placeholder="Amount (INR)"
-              className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[#cfd8d2]"
+              className="w-full px-3 py-2 text-sm tabular rounded-lg border border-[var(--sobre-border-strong)]"
             />
             <button
               type="submit"
               disabled={busy}
-              className="w-full py-2 rounded-lg bg-[#111a15] text-white text-sm font-medium"
+              className="w-full py-2 rounded-lg bg-[var(--sobre-text-1)] text-white text-sm font-medium"
             >
               Transfer Funds
             </button>
@@ -352,15 +352,15 @@ export function EnvelopesPanel({
         {data.membership.canSpend && (
           <form
             onSubmit={handleExpense}
-            className="bg-white border border-[#dfe5df] rounded-2xl p-5 space-y-3"
+            className="bg-white border border-[var(--sobre-border)] rounded-2xl p-5 space-y-3"
           >
             <h3 className="font-semibold text-sm flex items-center gap-1.5">
-              <Receipt className="w-4 h-4 text-[#0d5c46]" /> Record Household Expense
+              <Receipt className="w-4 h-4 text-[var(--sobre-accent)]" /> Record Household Expense
             </h3>
             <select
               value={expEnvId}
               onChange={(e) => setExpEnvId(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-lg border border-[#cfd8d2] bg-white"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)] bg-white"
             >
               {data.envelopes.map((e) => (
                 <option key={e.id} value={e.id}>
@@ -374,7 +374,7 @@ export function EnvelopesPanel({
               value={expMerchant}
               onChange={(e) => setExpMerchant(e.target.value)}
               placeholder="Merchant (e.g. Reliance Fresh)"
-              className="w-full px-3 py-2 text-sm rounded-lg border border-[#cfd8d2]"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)]"
             />
             <div className="grid grid-cols-2 gap-2">
               <input
@@ -382,13 +382,13 @@ export function EnvelopesPanel({
                 required
                 value={expAmount}
                 onChange={(e) => setExpAmount(e.target.value)}
-                placeholder="₹ Amount"
-                className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[#cfd8d2]"
+                placeholder="â‚¹ Amount"
+                className="w-full px-3 py-2 text-sm tabular rounded-lg border border-[var(--sobre-border-strong)]"
               />
               <select
                 value={expMethod}
                 onChange={(e) => setExpMethod(e.target.value)}
-                className="w-full px-2.5 py-2 text-sm rounded-lg border border-[#cfd8d2] bg-white"
+                className="w-full px-2.5 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)] bg-white"
               >
                 <option value="UPI">UPI</option>
                 <option value="IMPS">IMPS</option>
@@ -401,12 +401,12 @@ export function EnvelopesPanel({
               value={expRef}
               onChange={(e) => setExpRef(e.target.value)}
               placeholder="UPI / UTR Reference (optional)"
-              className="w-full px-3 py-2 text-sm rounded-lg border border-[#cfd8d2]"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)]"
             />
             <button
               type="submit"
               disabled={busy}
-              className="w-full py-2 rounded-lg bg-[#0d5c46] text-white text-sm font-medium"
+              className="w-full py-2 rounded-lg bg-[var(--sobre-primary)] text-white text-sm font-medium"
             >
               Post Expense to Ledger
             </button>
@@ -417,7 +417,7 @@ export function EnvelopesPanel({
       {data.membership.canAllocate && (
         <form
           onSubmit={handleCreateEnvelope}
-          className="bg-white border border-[#dfe5df] rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-end"
+          className="bg-white border border-[var(--sobre-border)] rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-end"
         >
           <div className="flex-1 w-full">
             <label className="block text-xs font-medium mb-1">Custom Envelope Name</label>
@@ -427,7 +427,7 @@ export function EnvelopesPanel({
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               placeholder="e.g. Festival & Parents Travel"
-              className="w-full px-3 py-2 text-sm rounded-lg border border-[#cfd8d2]"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)]"
             />
           </div>
           <div className="w-full sm:w-44">
@@ -437,27 +437,27 @@ export function EnvelopesPanel({
               required
               value={newBudget}
               onChange={(e) => setNewBudget(e.target.value)}
-              className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[#cfd8d2]"
+              className="w-full px-3 py-2 text-sm tabular rounded-lg border border-[var(--sobre-border-strong)]"
             />
           </div>
           <button
             type="submit"
             disabled={busy}
-            className="px-4 py-2 rounded-lg bg-[#111a15] text-white text-sm font-medium shrink-0"
+            className="px-4 py-2 rounded-lg bg-[var(--sobre-text-1)] text-white text-sm font-medium shrink-0"
           >
             Add Custom Envelope
           </button>
         </form>
       )}
 
-      <div className="bg-white border border-[#dfe5df] rounded-2xl overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#edf1ee] flex justify-between items-center">
+      <div className="bg-white border border-[var(--sobre-border)] rounded-2xl overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[var(--sobre-border)] flex justify-between items-center">
           <h3 className="font-semibold text-sm">Household Expense Ledger</h3>
-          <span className="text-xs text-[#56635c]">{data.expenses.length} recorded</span>
+          <span className="text-xs text-[var(--sobre-text-2)]">{data.expenses.length} recorded</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-[#f7f9f7] text-xs text-[#56635c] text-left">
+            <thead className="bg-[var(--sobre-surface-alt)] text-xs text-[var(--sobre-text-2)] text-left">
               <tr>
                 <th className="px-4 py-2.5">Date</th>
                 <th className="px-4 py-2.5">Merchant &amp; Note</th>
@@ -467,23 +467,23 @@ export function EnvelopesPanel({
                 <th className="px-4 py-2.5 text-right">Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#edf1ee]">
+            <tbody className="divide-y divide-[var(--sobre-border)]">
               {data.expenses.map((ex) => (
                 <tr key={ex.id}>
-                  <td className="px-4 py-2.5 text-xs text-[#56635c]">
+                  <td className="px-4 py-2.5 text-xs text-[var(--sobre-text-2)]">
                     {formatIstDate(ex.incurred_at)}
                   </td>
                   <td className="px-4 py-2.5">
                     <div className="font-medium text-xs">{ex.merchant_name}</div>
-                    {ex.note && <div className="text-[11px] text-[#56635c]">{ex.note}</div>}
+                    {ex.note && <div className="text-[11px] text-[var(--sobre-text-2)]">{ex.note}</div>}
                   </td>
                   <td className="px-4 py-2.5 text-xs">{ex.envelope_name}</td>
                   <td className="px-4 py-2.5 text-xs">{ex.spent_by_name}</td>
-                  <td className="px-4 py-2.5 text-xs font-mono">
+                  <td className="px-4 py-2.5 text-xs tabular">
                     {ex.payment_method}
-                    {ex.payment_reference ? ` • ${ex.payment_reference}` : ""}
+                    {ex.payment_reference ? ` â€¢ ${ex.payment_reference}` : ""}
                   </td>
-                  <td className="px-4 py-2.5 text-right font-mono text-xs font-semibold">
+                  <td className="px-4 py-2.5 text-right tabular text-xs font-semibold">
                     {formatMinor(ex.amount_minor, "INR")}
                   </td>
                 </tr>
@@ -495,3 +495,4 @@ export function EnvelopesPanel({
     </div>
   );
 }
+
