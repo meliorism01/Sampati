@@ -1,684 +1,410 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  CaretRightIcon,
-  PlusCircleIcon,
-  UsersIcon,
-} from "@phosphor-icons/react";
-
-import { AppTour, hasSeenTour } from "@/components/sobre/AppTour";
-import { Avatar } from "@/components/sobre/Avatar";
-import { BackLink } from "@/components/sobre/BackLink";
-
-import { InitForm } from "@/components/sobre/InitForm";
-import { JoinByLinkForm } from "@/components/sobre/JoinByLinkForm";
-import { ProfileSetupScreen } from "@/components/sobre/ProfileSetupScreen";
-import { SobreCardSkeleton } from "@/components/sobre/Skeletons";
-import { WalletMenu } from "@/components/sobre/WalletMenu";
-import { Button } from "@/components/ui/button";
-
-import { useFamilyWalletContractIds } from "@/hooks/useFamilyWalletContractIds";
-import { usePasskeyWallet } from "@/hooks/usePasskeyWallet";
-import { useSobreSummary } from "@/hooks/useSobreSummary";
-import { useSobresOfAdmin } from "@/hooks/useSobresOfAdmin";
-import { isSobreClosed } from "@/lib/closedSobres";
-import { forgetJoinedSobre, getJoinedSobres } from "@/lib/joinedSobres";
-import { getProfile, setProfile } from "@/lib/profile";
+  CalendarClock,
+  Globe2,
+  LogOut,
+  Plus,
+  ShieldCheck,
+  Sparkles,
+  Wallet,
+} from "lucide-react";
+import { RemittancePanel } from "@/components/india/RemittancePanel";
+import { EnvelopesPanel } from "@/components/india/EnvelopesPanel";
+import { ObligationsGoalsPanel } from "@/components/india/ObligationsGoalsPanel";
+import { AiAssistantPanel } from "@/components/india/AiAssistantPanel";
+import { ComplianceAuditPanel } from "@/components/india/ComplianceAuditPanel";
 import {
-  LOGO_SRC,
-  PAYMENT_TOKEN_LABEL,
-  PHP_PER_USDC,
-  STROOPS_PER_USDC,
-} from "@/lib/config";
+  formatMinor,
+  type DashboardData,
+  type HouseholdOption,
+} from "@/components/india/types";
 
-type Mode = "list" | "new" | "join";
+type ActiveTab = "envelopes" | "remittances" | "obligations" | "ai" | "compliance";
+type ViewPerspective = "NRI_SENDER" | "INDIAN_RECIPIENT" | "SHARED_HOUSEHOLD";
 
-export default function MySobresPage() {
-  const wallet = usePasskeyWallet();
-  const { address } = wallet;
+export default function IndiaNriDashboardPage() {
   const router = useRouter();
-  const adminSobres = useSobresOfAdmin(address);
-  const mirroredIds = useFamilyWalletContractIds();
-  const [joined, setJoined] = useState<string[]>([]);
-  // Contract IDs each SobreCard reports as "don't render" (chain sim
-  // trapped, no Supabase mirror, or caller isn't in the members list).
-  // Filtering these out of allRows lets the empty state trigger when
-  // every wallet is broken instead of an empty grid rendering under the
-  // header.
-  // null = still hydrating (localStorage is client-only); avoids SSR/client
-  // mismatch by rendering neither the tour nor the sign-in card until we
-  // know for sure whether the user has been through onboarding.
-  const [showTour, setShowTour] = useState<boolean | null>(null);
-  useEffect(() => {
-    // External-sync effect: hasSeenTour reads localStorage, which is
-    // client-only. Deferred until after mount so SSR + first client paint
-    // agree on rendering neither the tour nor the sign-in card.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setShowTour(!hasSeenTour());
-  }, []);
-  const [hiddenIds, setHiddenIds] = useState<Set<string>>(() => new Set());
-  const markHidden = useCallback((id: string) => {
-    setHiddenIds((prev) => {
-      if (prev.has(id)) return prev;
-      const next = new Set(prev);
-      next.add(id);
-      return next;
-    });
-  }, []);
-  const [mode, setMode] = useState<Mode>("list");
-  // null = still hydrating (avoids SSR/client localStorage divergence).
-  const [hasProfile, setHasProfile] = useState<boolean | null>(null);
-  // Mirror of the closed-Sobre set; set after mount so the filter below
-  // produces the same output on server and first client render.
-  const [closedSet, setClosedSet] = useState<Set<string>>(new Set());
+  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState<{
+    id: string;
+    email: string;
+    fullName: string;
+    primaryRole: string;
+  } | null>(null);
+  const [households, setHouseholds] = useState<HouseholdOption[]>([]);
+  const [selectedHouseholdId, setSelectedHouseholdId] = useState<string>("");
+  const [dashboard, setDashboard] = useState<DashboardData | null>(null);
 
-  useEffect(() => {
-    // External-sync effect: getJoinedSobres/getProfile read localStorage,
-    // which is client-only. Delayed until after mount so SSR and first
-    // client paint agree.
-    if (!address) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setJoined([]);
-       
-      setHasProfile(null);
-      return;
-    }
-     
-    setJoined(getJoinedSobres(address));
-    const existing = getProfile(address);
-    if (existing) {
-       
-      setHasProfile(true);
-      return;
-    }
-    // First connect. Google's OAuth already gave us a display name, so
-    // silently seed the profile with it instead of forcing the user
-    // through a "What should we call you?" screen. Only fall back to the
-    // manual screen when Google didn't return a usable name.
-    const oauthName = wallet.user?.name?.trim();
-    if (oauthName) {
-      setProfile(address, { name: oauthName });
-       
-      setHasProfile(true);
-    } else {
-       
-      setHasProfile(false);
-    }
-  }, [address, wallet.user?.name]);
+  const [tab, setTab] = useState<ActiveTab>("envelopes");
+  const [perspective, setPerspective] = useState<ViewPerspective>("SHARED_HOUSEHOLD");
 
-  useEffect(() => {
-    // External-sync effect: isSobreClosed reads localStorage. Same SSR
-    // deferral as above. Union of every source that can produce a row on
-    // My Sobres — admin factory, localStorage-joined, and the Supabase
-    // mirror (which is the only way a supplementary-only Sobre reaches
-    // the list). Missing the mirrored branch here would let a closed
-    // supplementary-only Sobre flash a loading skeleton then hide.
-    const all = new Set<string>();
-    for (const id of adminSobres.sobres) {
-      if (isSobreClosed(id)) all.add(id);
+  const [newHhName, setNewHhName] = useState("");
+  const [newHhCorridor, setNewHhCorridor] = useState("US_IN");
+  const [creatingHh, setCreatingHh] = useState(false);
+
+  const loadDashboard = useCallback(async (hhId: string) => {
+    const res = await fetch(`/api/households/${hhId}/dashboard`, { cache: "no-store" });
+    if (res.ok) {
+      const json = await res.json();
+      setDashboard(json);
     }
-    for (const id of joined) {
-      if (isSobreClosed(id)) all.add(id);
-    }
-    if (mirroredIds.contractIds) {
-      for (const id of mirroredIds.contractIds) {
-        if (isSobreClosed(id)) all.add(id);
+  }, []);
+
+  const bootstrap = useCallback(async () => {
+    try {
+      const meRes = await fetch("/api/auth/me", { cache: "no-store" });
+      if (meRes.status === 401) {
+        setUser(null);
+        setHouseholds([]);
+        setDashboard(null);
+        return;
       }
-    }
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setClosedSet(all);
-  }, [adminSobres.sobres, joined, mirroredIds.contractIds]);
+      const me = await meRes.json();
+      setUser(me.user);
+      setHouseholds(me.households || []);
 
-  // ─── Phase 1: not signed in / wallet bootstrapping ──────────────────
-  if (!address) {
-    // Tour hydration hasn't finished — render nothing to avoid a flash of the
-    // sign-in card that then gets replaced by the tour.
-    if (showTour === null) {
-      return <div className="sobre-app sobre-v2" />;
+      if (me.user?.primaryRole === "NRI_SENDER") setPerspective("NRI_SENDER");
+      else if (me.user?.primaryRole === "INDIAN_RECIPIENT") setPerspective("INDIAN_RECIPIENT");
+
+      const firstId = me.households?.[0]?.id;
+      if (firstId) {
+        setSelectedHouseholdId(firstId);
+        await loadDashboard(firstId);
+      }
+    } finally {
+      setLoading(false);
     }
-    if (showTour && wallet.status === "signed-out") {
-      return (
-        <div className="sobre-app sobre-v2">
-          <AppTour onFinish={() => setShowTour(false)} />
-        </div>
-      );
+  }, [loadDashboard]);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      if (!active) return;
+      await bootstrap();
+    })();
+    return () => {
+      active = false;
+    };
+  }, [bootstrap]);
+
+  async function handleHouseholdSwitch(hhId: string) {
+    setSelectedHouseholdId(hhId);
+    await loadDashboard(hhId);
+  }
+
+  async function handleCreateHousehold(e: FormEvent) {
+    e.preventDefault();
+    if (!newHhName.trim()) return;
+    setCreatingHh(true);
+    try {
+      const res = await fetch("/api/households", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: newHhName,
+          primaryCorridor: newHhCorridor,
+        }),
+      });
+      if (res.ok) {
+        setNewHhName("");
+        await bootstrap();
+      }
+    } finally {
+      setCreatingHh(false);
     }
+  }
+
+  async function handleLogout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    router.push("/auth/login");
+  }
+
+  if (loading) {
     return (
-      <div className="sobre-app sobre-v2">
-        <main className="sobre-signin">
-          {wallet.status === "signed-out" ? (
-            <div className="sobre-signin-card">
-              <Image
-                src={LOGO_SRC}
-                alt=""
-                width={88}
-                height={88}
-                priority
-              />
-              <h1 className="sobre-signin-title">
-                One Sobre.
-                <br />
-                One Family.
-              </h1>
-              <Button
-                onClick={() => void wallet.connect()}
-                size="lg"
-                className="sobre-signin-cta"
-              >
-                Sign in
-              </Button>
-              {wallet.error ? (
-                <p className="sobre-signin-error">{wallet.error}</p>
-              ) : null}
-            </div>
-          ) : wallet.status === "error" ? (
-            <div className="sobre-signin-card">
-              <Image
-                src={LOGO_SRC}
-                alt=""
-                width={88}
-                height={88}
-                priority
-              />
-              <h1 className="sobre-signin-title">Something went wrong</h1>
-              <p className="sobre-signin-error">
-                {wallet.error ?? "Couldn't finish signing you in."}
-              </p>
-              <Button
-                onClick={() => void wallet.connect()}
-                size="lg"
-                className="sobre-signin-cta"
-              >
-                Try again
-              </Button>
-            </div>
-          ) : (
-            <p style={{ color: "var(--text-2)" }}>Loading…</p>
-          )}
-        </main>
-      </div>
+      <main className="min-h-screen bg-[#f6f7f5] flex items-center justify-center text-sm text-[#56635c]">
+        Loading Sobre India NRI Financial Workspace...
+      </main>
     );
   }
 
-  // ─── First-connect profile setup ────────────────────────────────────
-  // Auto-shown once per address when there's no saved profile yet. This
-  // pre-fills the display name for every Sobre the user later opens or joins.
-  if (hasProfile === false) {
+  if (!user) {
     return (
-      <div className="sobre-app sobre-v2">
-        <ProfileSetupScreen
-          address={address}
-          defaultName={wallet.user?.name}
-          onDone={() => setHasProfile(true)}
-        />
-      </div>
-    );
-  }
-
-  // ─── "Open a new Sobre" branch ──────────────────────────────────────
-  if (mode === "new") {
-    return (
-      <div className="sobre-app sobre-v2">
-        <main className="flex-1 flex flex-col items-center px-4 py-6 sm:py-10">
-          <div className="w-full max-w-md">
-            <BackLink onClick={() => setMode("list")} className="mb-4" />
-
-            <div
-              className="rounded-[16px] p-6 sm:p-8"
-              style={{
-                background: "var(--surface)",
-                border: "1px solid var(--border)",
-                boxShadow: "var(--shadow-md)",
-              }}
+      <main className="min-h-screen bg-[#f6f7f5] flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-white border border-[#dfe5df] rounded-2xl p-8 text-center space-y-4">
+          <h1 className="text-xl font-semibold text-[#111a15]">Sign in required</h1>
+          <p className="text-sm text-[#56635c]">
+            Authenticate with your local Sobre NRI or Indian family account to view your household
+            envelopes and ledger.
+          </p>
+          <div className="flex justify-center gap-3">
+            <Link
+              href="/auth/login"
+              className="px-5 py-2.5 rounded-lg bg-[#0d5c46] text-white text-sm font-medium"
             >
-              <div className="text-center">
-                <div
-                  className="mx-auto grid place-items-center"
-                  style={{
-                    width: 56,
-                    height: 56,
-                    borderRadius: 16,
-                    background: "var(--surface-alt)",
-                  }}
-                >
-                  <Image
-                    src={LOGO_SRC}
-                    alt=""
-                    width={34}
-                    height={34}
-                    priority
-                  />
-                </div>
-                <h1 className="font-serif text-[28px] font-semibold mt-4 mb-2">
-                  Open a new Sobre
-                </h1>
-                <p
-                  className="text-[14px] sm:text-[15px] leading-relaxed"
-                  style={{ color: "var(--text-2)" }}
-                >
-                  Give your new Sobre a name. You become the admin and can
-                  invite one family member after it opens.
-                </p>
-              </div>
-
-              <InitForm
-                userAddress={address}
-                displayName={wallet.user?.name ?? undefined}
-                onSuccess={(newContractId) => {
-                  router.push(`/dashboard/${newContractId}`);
-                }}
-              />
-            </div>
+              Sign in
+            </Link>
+            <Link
+              href="/auth/register"
+              className="px-5 py-2.5 rounded-lg border border-[#cfd8d2] text-sm font-medium"
+            >
+              Register
+            </Link>
           </div>
-        </main>
-      </div>
+        </div>
+      </main>
     );
   }
-
-  // ─── "Join via link" branch ──────────────────────────────────────────
-  if (mode === "join") {
-    return (
-      <div className="sobre-app sobre-v2">
-        <JoinByLinkForm
-          onValid={(id) => {
-            router.push(`/dashboard/${id}?join=${id}`);
-          }}
-          onBack={() => setMode("list")}
-        />
-      </div>
-    );
-  }
-
-  // ─── "My Sobres" listing ─────────────────────────────────────────────
-  // Intersect the on-chain admin list with Supabase-mirrored Sobres so
-  // orphan chain contracts (creates whose DB mirror failed) don't render
-  // as identical "Family Wallet" placeholders. Before Supabase resolves
-  // we render nothing rather than risk showing orphans mid-load.
-  const mirroredSet = mirroredIds.contractIds;
-  const adminSet = new Set(adminSobres.sobres);
-  const adminRows = mirroredSet
-    ? adminSobres.sobres
-        .filter((id) => mirroredSet.has(id) && !closedSet.has(id))
-        .map((id) => ({ id, role: "admin" as const }))
-    : [];
-  const memberRows = mirroredSet
-    ? joined
-        .filter(
-          (id) =>
-            mirroredSet.has(id) && !adminSet.has(id) && !closedSet.has(id),
-        )
-        .map((id) => ({ id, role: "member" as const }))
-    : [];
-  // Sobres the caller can SELECT via RLS but isn't the admin of and
-  // hasn't tracked in localStorage-joined — the only way to reach that
-  // set is by being a sub-account holder in that family (the
-  // "Subaccount can read own family wallet" policy). Falling out of
-  // localStorage (new device, cleared storage) would otherwise leave a
-  // supplementary holder with an empty My Sobres — this recovers those.
-  const joinedSet = new Set(joined);
-  const subaccountRows = mirroredSet
-    ? Array.from(mirroredSet)
-        .filter(
-          (id) =>
-            !adminSet.has(id) && !joinedSet.has(id) && !closedSet.has(id),
-        )
-        .map((id) => ({ id, role: "subaccount" as const }))
-    : [];
-  const combinedRows = [...adminRows, ...memberRows, ...subaccountRows];
-  const allRows = combinedRows.filter((r) => !hiddenIds.has(r.id));
-  const listLoading = adminSobres.loading || mirroredIds.loading;
-  const showEmptyState = !listLoading && allRows.length === 0;
 
   return (
-    <div className="sobre-app sobre-v2">
-      <main
-        className="flex-1 mx-auto w-full px-7 py-12"
-        style={{ maxWidth: 1100 }}
-      >
-        <div className="flex justify-end mb-2">
-          <WalletMenu wallet={wallet} />
+    <div className="min-h-screen bg-[#f6f7f5] text-[#111a15]">
+      <header className="bg-white border-b border-[#dfe5df] sticky top-0 z-30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <Link href="/" className="font-semibold text-lg tracking-tight text-[#0d3b2e]">
+              Sobre <span className="text-xs font-normal text-[#56635c]">India NRI</span>
+            </Link>
+            {households.length > 0 && (
+              <select
+                value={selectedHouseholdId}
+                onChange={(e) => handleHouseholdSwitch(e.target.value)}
+                className="px-3 py-1.5 text-sm rounded-lg border border-[#cfd8d2] bg-[#f8faf8] font-medium"
+              >
+                {households.map((h) => (
+                  <option key={h.id} value={h.id}>
+                    {h.name} ({h.role})
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="hidden md:flex items-center bg-[#f1f5f2] rounded-lg p-1 text-xs">
+              {(
+                [
+                  ["NRI_SENDER", "NRI Sender"],
+                  ["INDIAN_RECIPIENT", "Indian Family"],
+                  ["SHARED_HOUSEHOLD", "Shared View"],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setPerspective(key)}
+                  className={`px-2.5 py-1 rounded-md font-medium transition ${
+                    perspective === key
+                      ? "bg-white text-[#0d3b2e] shadow-sm"
+                      : "text-[#56635c]"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className="text-right hidden sm:block">
+              <div className="text-xs font-semibold">{user.fullName}</div>
+              <div className="text-[11px] text-[#56635c]">{user.email}</div>
+            </div>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#cfd8d2] text-xs font-medium hover:bg-[#f4f7f5]"
+            >
+              <LogOut className="w-3.5 h-3.5" /> Sign out
+            </button>
+          </div>
         </div>
-        <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="font-serif text-[36px] font-semibold">
-              My Sobres
+      </header>
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+        {!dashboard ? (
+          <form
+            onSubmit={handleCreateHousehold}
+            className="max-w-lg mx-auto bg-white border border-[#dfe5df] rounded-2xl p-6 space-y-4"
+          >
+            <h1 className="text-lg font-semibold flex items-center gap-2">
+              <Plus className="w-5 h-5 text-[#0d5c46]" /> Create Your Indian Family Household
             </h1>
-          </div>
-          {showEmptyState ? null : (
-            <div className="flex gap-2 flex-wrap">
-              <button
-                type="button"
-                onClick={() => setMode("join")}
-                className="sobre-btn sobre-btn-soft"
-                style={{ padding: "12px 18px", fontSize: 14 }}
-              >
-                Join via invite link
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode("new")}
-                className="sobre-btn sobre-btn-primary"
-                style={{ padding: "12px 18px", fontSize: 14 }}
-              >
-                <PlusCircleIcon weight="bold" size={16} />
-                Open a new Sobre
-              </button>
-            </div>
-          )}
-        </header>
-
-        {adminSobres.error ? (
-          <p
-            className="text-xs break-all mb-4"
-            style={{ color: "var(--sobre-danger)" }}
-          >
-            Directory error: {adminSobres.error}
-          </p>
-        ) : null}
-
-        {listLoading && allRows.length === 0 ? (
-          <div
-            className="grid gap-4"
-            style={{
-              gridTemplateColumns:
-                "repeat(auto-fill, minmax(min(340px, 100%), 1fr))",
-            }}
-          >
-            <SobreCardSkeleton />
-            <SobreCardSkeleton />
-          </div>
-        ) : allRows.length === 0 ? (
-          <div
-            className="text-center px-6 sobre-card-flat"
-            style={{
-              padding: "56px 24px",
-              background: "var(--surface-alt)",
-              boxShadow: "none",
-            }}
-          >
-            <div
-              className="mx-auto grid place-items-center"
-              style={{
-                width: 72,
-                height: 72,
-                borderRadius: 20,
-                background: "var(--accent-soft)",
-                color: "var(--sobre-accent)",
-                marginBottom: 20,
-              }}
-              aria-hidden
-            >
-              <Image
-                src={LOGO_SRC}
-                alt=""
-                width={40}
-                height={40}
-              />
-            </div>
-            <h2
-              className="font-serif"
-              style={{ fontSize: 26, fontWeight: 600, marginBottom: 10 }}
-            >
-              Open your first Sobre
-            </h2>
-            <p
-              style={{
-                fontSize: 15,
-                color: "var(--text-2)",
-                maxWidth: 420,
-                margin: "0 auto 24px",
-                lineHeight: 1.55,
-              }}
-            >
-              A shared wallet for your family. Every deposit splits
-              automatically across the envelopes you set: Groceries,
-              Tuition, Savings.
+            <p className="text-sm text-[#56635c]">
+              Provisions an INR double-entry ledger and all 14 purpose-based Indian envelopes.
             </p>
-            <div className="flex gap-2 flex-wrap justify-center">
-              <button
-                type="button"
-                onClick={() => setMode("new")}
-                className="sobre-btn sobre-btn-primary"
-                style={{ padding: "12px 20px", fontSize: 14 }}
-              >
-                <PlusCircleIcon weight="bold" size={16} />
-                Open a new Sobre
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode("join")}
-                className="sobre-btn sobre-btn-soft"
-                style={{ padding: "12px 20px", fontSize: 14 }}
-              >
-                Join via invite link
-              </button>
-            </div>
-          </div>
+            <input
+              type="text"
+              required
+              value={newHhName}
+              onChange={(e) => setNewHhName(e.target.value)}
+              placeholder="e.g. Nair Family Household"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-[#cfd8d2]"
+            />
+            <select
+              value={newHhCorridor}
+              onChange={(e) => setNewHhCorridor(e.target.value)}
+              className="w-full px-3 py-2 text-sm rounded-lg border border-[#cfd8d2] bg-white"
+            >
+              <option value="US_IN">United States → India (USD → INR)</option>
+              <option value="AE_IN">UAE → India (AED → INR)</option>
+            </select>
+            <button
+              type="submit"
+              disabled={creatingHh}
+              className="w-full py-2.5 rounded-lg bg-[#0d5c46] text-white text-sm font-medium"
+            >
+              {creatingHh ? "Creating..." : "Create Household"}
+            </button>
+          </form>
         ) : (
-          <div
-            className="grid gap-4"
-            style={{
-              gridTemplateColumns:
-                "repeat(auto-fill, minmax(min(340px, 100%), 1fr))",
-            }}
-          >
-            {allRows.map((row) => (
-              <SobreCard
-                key={row.id}
-                contractId={row.id}
-                role={row.role}
-                callerAddress={address}
-                onHide={() => markHidden(row.id)}
-                onNotAMember={
-                  row.role === "member"
-                    ? () => {
-                        forgetJoinedSobre(address, row.id);
-                        setJoined((prev) => prev.filter((id) => id !== row.id));
-                      }
-                    : undefined
+          <>
+            {/* KPI Summary Row */}
+            <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+              <KpiCard
+                label="Available Household Balance"
+                value={formatMinor(dashboard.summary.availableHouseholdBalanceMinor, "INR")}
+                sub={`Pool: ${formatMinor(dashboard.summary.unallocatedPoolMinor, "INR")}`}
+              />
+              <KpiCard
+                label="Allocated in Envelopes"
+                value={formatMinor(dashboard.summary.allocatedBalanceMinor, "INR")}
+                sub={`${dashboard.envelopes.length} active envelopes`}
+              />
+              <KpiCard
+                label="Total Received in India"
+                value={formatMinor(dashboard.summary.totalReceivedInrMinor, "INR")}
+                sub={
+                  Object.entries(dashboard.summary.remittedByCurrency)
+                    .map(([c, amt]) => `${formatMinor(amt, c)}`)
+                    .join(" + ") || "Sandbox settlements"
                 }
               />
-            ))}
-          </div>
+              <KpiCard
+                label="Monthly Expenditure"
+                value={formatMinor(dashboard.summary.monthlyHouseholdExpenditureMinor, "INR")}
+                sub={`All-time: ${formatMinor(dashboard.summary.totalSpentAllTimeMinor, "INR")}`}
+              />
+              <KpiCard
+                label="Pending Transfers / FX"
+                value={
+                  dashboard.summary.pendingTransfersCount > 0
+                    ? `${dashboard.summary.pendingTransfersCount} (${formatMinor(dashboard.summary.pendingTransfersInrMinor, "INR")})`
+                    : "None Pending"
+                }
+                sub={
+                  dashboard.indicativeRates
+                    .slice(0, 2)
+                    .map((r) => `1 ${r.source_currency}=₹${Number(r.rate).toFixed(2)}`)
+                    .join(" • ") || "Indicative FX"
+                }
+              />
+            </div>
+
+            {/* Role Context Banner */}
+            <div className="rounded-xl bg-white border border-[#dfe5df] px-4 py-2.5 text-xs text-[#45544c] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <strong className="text-[#111a15]">
+                  {perspective === "NRI_SENDER"
+                    ? "NRI Sender Perspective:"
+                    : perspective === "INDIAN_RECIPIENT"
+                      ? "Indian Family Recipient Perspective:"
+                      : "Shared Household Perspective:"}
+                </strong>{" "}
+                {perspective === "NRI_SENDER"
+                  ? "Monitor cross-border FX quotes, sandbox transfers, envelope allocations, and family spend."
+                  : perspective === "INDIAN_RECIPIENT"
+                    ? "Track available INR envelopes, log daily expenses, scan Indian GST receipts, and manage due bills."
+                    : "Unified real-time view of household contributions, category distribution, goals, and compliance."}
+              </div>
+              <div className="flex gap-2">
+                {dashboard.spendingByCategory.slice(0, 3).map((c) => (
+                  <span key={c.category} className="px-2 py-0.5 rounded bg-[#f1f5f2] font-mono">
+                    {c.category}: {formatMinor(c.totalMinor, "INR")}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Navigation Tabs */}
+            <div className="flex flex-wrap gap-2 border-b border-[#dfe5df] pb-3">
+              {(
+                [
+                  ["envelopes", "Envelopes & Expenses", Wallet],
+                  ["remittances", "Cross-Border Remittances", Globe2],
+                  ["obligations", "Bills, EMIs & Goals", CalendarClock],
+                  ["ai", "AI Receipt OCR & Assistant", Sparkles],
+                  ["compliance", "Beneficiaries, Compliance & Audit", ShieldCheck],
+                ] as const
+              ).map(([id, label, Icon]) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setTab(id)}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition ${
+                    tab === id
+                      ? "bg-[#0d5c46] text-white"
+                      : "bg-white border border-[#dfe5df] text-[#334139] hover:border-[#0d5c46]"
+                  }`}
+                >
+                  <Icon className="w-4 h-4" /> {label}
+                </button>
+              ))}
+            </div>
+
+            {tab === "envelopes" && (
+              <EnvelopesPanel
+                data={dashboard}
+                onRefresh={() => loadDashboard(dashboard.household.id)}
+              />
+            )}
+            {tab === "remittances" && (
+              <RemittancePanel
+                data={dashboard}
+                onRefresh={() => loadDashboard(dashboard.household.id)}
+              />
+            )}
+            {tab === "obligations" && (
+              <ObligationsGoalsPanel
+                data={dashboard}
+                onRefresh={() => loadDashboard(dashboard.household.id)}
+              />
+            )}
+            {tab === "ai" && (
+              <AiAssistantPanel
+                data={dashboard}
+                onRefresh={() => loadDashboard(dashboard.household.id)}
+              />
+            )}
+            {tab === "compliance" && (
+              <ComplianceAuditPanel
+                data={dashboard}
+                onRefresh={() => loadDashboard(dashboard.household.id)}
+              />
+            )}
+          </>
         )}
       </main>
     </div>
   );
 }
 
-function SobreCard({
-  contractId,
-  role,
-  callerAddress,
-  onHide,
-  onNotAMember,
+function KpiCard({
+  label,
+  value,
+  sub,
 }: {
-  contractId: string;
-  role: "admin" | "member" | "subaccount";
-  callerAddress: string;
-  /** Called once when this card decides not to render — parent uses it to
-   *  drop the row from allRows so the empty state can trigger. */
-  onHide: () => void;
-  /** Called once when the on-chain members list confirms the caller has been
-   *  kicked. Parent uses this to forget the localStorage entry + drop the
-   *  card from the list. Only fired for `role === "member"`. */
-  onNotAMember?: () => void;
+  label: string;
+  value: string;
+  sub: string;
 }) {
-  const { summary, loading } = useSobreSummary(contractId, callerAddress);
-
-  // Only trust the on-chain membership list when get_state actually worked.
-  // If it trapped (chainFailed) the members array is empty by default, and
-  // treating that as "you got kicked" would hide the card wrongly.
-  // Sub-accounts live in a separate on-chain list (state.subaccounts), so
-  // they check that instead of members.
-  const stillAMember =
-    summary === null ||
-    summary.chainFailed ||
-    (role === "subaccount"
-      ? summary.subaccounts.some((s) => s.address === callerAddress)
-      : summary.members.some((m) => m.address === callerAddress));
-  useEffect(() => {
-    if (summary && !stillAMember && onNotAMember) {
-      onNotAMember();
-    }
-  }, [summary, stillAMember, onNotAMember]);
-
-  const shouldHide =
-    (summary && !stillAMember) ||
-    (summary && summary.isOrphan) ||
-    (summary && summary.chainFailed);
-  useEffect(() => {
-    if (shouldHide) onHide();
-  }, [shouldHide, onHide]);
-
-  if (shouldHide) return null;
-  // Show a plain skeleton while the summary is loading — mounting the full
-  // card (role pill, ₱0 balance, "Loading…") briefly for a Sobre that turns
-  // out to be an orphan or where the caller isn't a member causes a phantom
-  // card to flash before it hides itself.
-  if (summary === null) return <SobreCardSkeleton />;
-
-  // Supplementary cards show the caller's own spendable balance, not
-  // the family total — a supplementary has no visibility into the
-  // family's overall funds and shouldn't see it summarised on their
-  // My Sobres.
-  const displayStroops =
-    summary === null
-      ? 0n
-      : role === "subaccount"
-        ? summary.subaccounts.find((s) => s.address === callerAddress)
-            ?.balance ?? 0n
-        : summary.totalStroops;
-  const totalUsdc = Number(displayStroops) / STROOPS_PER_USDC;
-  const totalPhp = totalUsdc * PHP_PER_USDC;
-
-  const walletName = summary?.walletName || "Sobre";
-
   return (
-    <Link
-      href={`/dashboard/${contractId}`}
-      className="sobre-card-link block"
-    >
-      <div className="flex items-start gap-3 mb-4">
-        <div
-          className="grid place-items-center flex-shrink-0"
-          style={{
-            width: 44,
-            height: 44,
-            borderRadius: "50%",
-            background: "var(--accent-soft)",
-          }}
-        >
-          <Image
-            src={LOGO_SRC}
-            alt=""
-            width={26}
-            height={26}
-            priority
-          />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3
-            className="font-serif truncate"
-            style={{
-              fontSize: 18,
-              fontWeight: 600,
-              color: "var(--text-1)",
-              lineHeight: 1.2,
-            }}
-          >
-            {loading ? "Loading…" : walletName}
-          </h3>
-          <span
-            className="sobre-pill mt-1.5 inline-flex"
-            style={{
-              background: "var(--accent-soft)",
-              color: "var(--sobre-accent)",
-              fontSize: 10,
-            }}
-          >
-            {role === "admin"
-              ? "Admin"
-              : role === "subaccount"
-                ? "Supplementary"
-                : "Member"}
-          </span>
-        </div>
-        <CaretRightIcon
-          weight="bold"
-          size={16}
-          style={{ color: "var(--text-3)" }}
-        />
+    <div className="bg-white border border-[#dfe5df] rounded-2xl p-4">
+      <div className="text-xs text-[#56635c]">{label}</div>
+      <div className="text-lg sm:text-xl font-semibold font-mono text-[#0d3b2e] mt-1">
+        {value}
       </div>
-
-      <div
-        className="rounded-[10px] p-3 mb-3"
-        style={{ background: "var(--surface-alt)" }}
-      >
-        <div className="sobre-label mb-1">
-          {role === "subaccount" ? "Spendable balance" : "Total balance"}
-        </div>
-        <div
-          style={{
-            fontFamily: "var(--serif)",
-            fontSize: 32,
-            fontWeight: 800,
-            letterSpacing: "-0.01em",
-            color: "var(--text-1)",
-            lineHeight: 1,
-            fontVariantNumeric: "tabular-nums",
-          }}
-        >
-          ₱
-          {Math.floor(totalPhp).toLocaleString("en-PH")}
-          <span style={{ fontSize: "0.55em", color: "var(--text-3)" }}>
-            .{Math.abs(totalPhp).toFixed(2).split(".")[1]}
-          </span>
-        </div>
-        <div
-          className="text-[11px] tabular mt-0.5"
-          style={{ color: "var(--text-3)" }}
-        >
-          {totalUsdc.toFixed(4)} {PAYMENT_TOKEN_LABEL}
-        </div>
-      </div>
-
-      <div
-        className="flex items-center gap-2 text-[12px]"
-        style={{ color: "var(--text-2)" }}
-      >
-        <UsersIcon
-          weight="fill"
-          size={13}
-          style={{ color: "var(--text-3)" }}
-        />
-        {summary && summary.members.length > 0 ? (
-          <div className="flex items-center gap-1 min-w-0 flex-1">
-            <div className="flex items-center gap-1">
-              {summary.members.map((m) => (
-                <Avatar
-                  key={m.address}
-                  name={m.name || m.address.slice(1, 3)}
-                  src={m.avatarUrl}
-                  size={22}
-                />
-              ))}
-            </div>
-            <span className="truncate ml-1">
-              {summary.members.map((m) => m.name).filter(Boolean).join(", ") ||
-                `${summary.members.length} member${summary.members.length === 1 ? "" : "s"}`}
-            </span>
-          </div>
-        ) : (
-          <span style={{ color: "var(--text-3)" }}>
-            {loading ? "…" : "No members yet"}
-          </span>
-        )}
-      </div>
-    </Link>
+      <div className="text-[11px] text-[#6d7b73] mt-1 truncate">{sub}</div>
+    </div>
   );
 }

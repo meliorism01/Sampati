@@ -32,9 +32,9 @@ const geistMono = Geist_Mono({
   weight: ["400", "500", "600"],
 });
 
-const TITLE = "Sobre — Shared Family Wallet";
+const TITLE = "Sobre — India NRI Family Financial Platform";
 const DESC =
-  "Shared household envelope wallet on Stellar. Automated remittance splitting, multi-admin governance, and real-time balance visibility.";
+  "India-focused NRI family wallet and cross-border financial management platform. Purpose-based INR envelopes, double-entry ledger, US & UAE to India remittance workflows, and AI receipt intelligence.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_ORIGIN),
