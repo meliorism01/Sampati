@@ -1,4 +1,4 @@
-# Sobre India NRI Platform — System Architecture
+# Sampati India NRI Platform — System Architecture
 
 ## Architectural Principles
 1. **Local-First & Cloud-Migration Ready:** Runs on local PostgreSQL 18 (`DATABASE_URL`) with standard SQL migrations (`db/migrations/`), requiring zero hosted Supabase dependencies. Switching to managed PostgreSQL (RDS, Cloud SQL, Neon) requires changing only `DATABASE_URL`.

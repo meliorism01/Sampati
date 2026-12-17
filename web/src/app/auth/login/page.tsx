@@ -61,7 +61,7 @@ export default function LoginPage() {
         >
           <div className="flex items-center justify-between gap-2 mb-4">
             <span className="sobre-label" style={{ color: "var(--sobre-accent)" }}>
-              India NRI Workspace
+              Sampati • Bringing Family Wealth Together
             </span>
             <span
               className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full"
@@ -78,7 +78,7 @@ export default function LoginPage() {
             className="font-serif"
             style={{ fontSize: 28, lineHeight: 1.15, marginBottom: 8 }}
           >
-            Sign in to your Sobre
+            Sign in to Sampati
           </h1>
           <p style={{ fontSize: 14, color: "var(--sobre-text-2)", marginBottom: 22 }}>
             Access your NRI remittance dashboard, 14 INR envelopes, and shared household ledger.
@@ -206,7 +206,7 @@ export default function LoginPage() {
           </form>
 
           <p className="mt-6 text-center text-sm" style={{ color: "var(--sobre-text-2)" }}>
-            New to Sobre India?{" "}
+            New to Sampati?{" "}
             <Link
               href="/auth/register"
               style={{ color: "var(--sobre-accent)", fontWeight: 600 }}

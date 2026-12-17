@@ -102,7 +102,7 @@ const STATS = [
 const STEPS = [
   {
     num: 1,
-    fil: "Open a Household Sobre.",
+    fil: "Open a Sampati Household.",
     body:
       "Create your family wallet in under a minute and invite parents, spouse, or dependants with role-based permissions.",
   },
@@ -160,8 +160,8 @@ const FAMILY_POINTS = [
 
 const FAQS = [
   {
-    q: "Is Sobre a licensed Indian bank or remittance operator?",
-    a: "No. Sobre is a household financial management platform and ledger. Cross-border US→India and UAE→India remittance transfers and RBI/FEMA checks run in clearly labelled sandbox simulation mode locally; live settlement requires an authorised AD Category-I / MSB / CBUAE partner.",
+    q: "Is Sampati a licensed Indian bank or remittance operator?",
+    a: "No. Sampati is a household financial management platform and ledger. Cross-border US→India and UAE→India remittance transfers and RBI/FEMA checks run in clearly labelled sandbox simulation mode locally; live settlement requires an authorised AD Category-I / MSB / CBUAE partner.",
   },
   {
     q: "Which countries and currencies are supported?",
@@ -169,7 +169,7 @@ const FAQS = [
   },
   {
     q: "How does AI receipt scanning work?",
-    a: "Sobre runs Qwen/Qwen3-VL-2B-Instruct locally via a dedicated FastAPI inference service. It extracts merchant names, GSTIN, CGST/SGST/IGST, line items, and category suggestions, flags duplicates by SHA-256 hash, and waits for human confirmation before posting to the ledger.",
+    a: "Sampati runs Qwen/Qwen3-VL-2B-Instruct locally via a dedicated FastAPI inference service. It extracts merchant names, GSTIN, CGST/SGST/IGST, line items, and category suggestions, flags duplicates by SHA-256 hash, and waits for human confirmation before posting to the ledger.",
   },
   {
     q: "Can different family members have different permissions?",
@@ -210,7 +210,7 @@ function IndiaLandingHeader() {
           </Link>
           <OpenSobreButton className="sobre-btn-nav">
             <span>
-              Open<span className="sobre-btn-nav-tail"> a Sobre</span>
+              Open<span className="sobre-btn-nav-tail"> Sampati</span>
             </span>
           </OpenSobreButton>
         </>
@@ -224,10 +224,10 @@ function Hero() {
     <section id="top" className="sobre-hero">
       <div className="sobre-hero-content">
         <h1 className="sobre-hero-headline">
-          One Sobre.
+          Sampati.
           <br />
-          No matter the{" "}
-          <em className="sobre-hero-accent">distance</em>.
+          Bringing family{" "}
+          <em className="sobre-hero-accent">wealth together</em>.
         </h1>
         <p className="sobre-hero-subhead">
           The shared household wallet for NRIs supporting family in India.
@@ -244,7 +244,7 @@ function Hero() {
           }}
         >
           <OpenSobreButton className="sobre-hero-cta">
-            Open NRI Workspace
+            Open Sampati Workspace
             <ArrowRightIcon weight="bold" size={16} />
           </OpenSobreButton>
           <Link href="/auth/login" className="sobre-btn-ghost-large">
@@ -752,7 +752,7 @@ function SavingsVisual() {
           lineHeight: 1.45,
         }}
       >
-        Illustrative goal progress. Sobre tracks household budgets and does
+        Illustrative goal progress. Sampati tracks household budgets and does
         not offer regulated investment returns.
       </p>
     </div>
@@ -874,14 +874,14 @@ function FinalCTA() {
     <section id="final-cta" className="sobre-final-cta">
       <div className="sobre-container">
         <h2>
-          <em className="sobre-em">Open the Sobre.</em> Align the household.
+          <em className="sobre-em">Open Sampati.</em> Align the household.
         </h2>
         <p className="lede sobre-lede">
           Sign in with the seeded NRI &amp; Indian family demo accounts or
           create a new household in seconds.
         </p>
         <OpenSobreButton className="sobre-hero-cta">
-          Open Sobre Dashboard
+          Open Sampati Dashboard
           <ArrowRightIcon weight="bold" size={16} />
         </OpenSobreButton>
       </div>
@@ -897,11 +897,11 @@ function Footer() {
           <div className="sobre-brand">
             <Image
               src={LOGO_SRC}
-              alt=""
+              alt="Sampati"
               width={32}
               height={32}
             />
-            <span className="sobre-brand-name">Sobre</span>
+            <span className="sobre-brand-name">Sampati</span>
           </div>
           <p
             style={{
@@ -911,12 +911,13 @@ function Footer() {
               color: "var(--text-2)",
             }}
           >
-            India-focused NRI family financial management platform powered by
-            PostgreSQL double-entry accounting and local Qwen3-VL OCR.
+            Bringing Family Wealth Together. India-focused NRI financial
+            management powered by PostgreSQL double-entry accounting and local
+            Qwen3-VL OCR.
           </p>
         </div>
         <div className="sobre-footer-bottom">
-          <div>© 2026 Sobre • Local Sandbox Build</div>
+          <div>© 2026 Sampati • Bringing Family Wealth Together</div>
           <div
             style={{
               display: "flex",

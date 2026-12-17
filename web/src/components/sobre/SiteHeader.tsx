@@ -95,12 +95,12 @@ export function SiteHeader({
             <Link href="/" className="sobre-brand">
               <Image
                 src={LOGO_SRC}
-                alt=""
+                alt="Sampati"
                 width={28}
                 height={28}
                 priority
               />
-              <span className="sobre-brand-name">Sobre</span>
+              <span className="sobre-brand-name">Sampati</span>
             </Link>
           ) : null}
 

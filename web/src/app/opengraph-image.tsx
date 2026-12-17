@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 import { LOGO_FILENAME } from "@/lib/config";
 
-export const alt = "Sobre — Shared family envelope wallet on Stellar.";
+export const alt = "Sampati — Bringing Family Wealth Together.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,7 +14,7 @@ const INK = "#0F1A14";
 
 async function googleFonts(cssUrl: string): Promise<ArrayBuffer[]> {
   const css = await fetch(cssUrl, {
-    headers: { "User-Agent": "Mozilla/5.0 Sobre/og" },
+    headers: { "User-Agent": "Mozilla/5.0 Sampati/og" },
   }).then((r) => r.text());
   const urls = [...css.matchAll(/url\((https:\/\/[^)]+)\) format/g)].map(
     (m) => m[1],
@@ -83,23 +83,23 @@ export default async function OpengraphImage() {
               letterSpacing: "-0.025em",
             }}
           >
-            One Sobre.
+            Sampati.
           </div>
           <div
             style={{
               fontFamily: "Manrope",
-              fontSize: 78,
+              fontSize: 64,
               fontWeight: 700,
               color: INK,
-              lineHeight: 1.04,
+              lineHeight: 1.08,
               letterSpacing: "-0.025em",
               display: "flex",
               flexWrap: "wrap",
             }}
           >
-            <span>No matter the&nbsp;</span>
-            <span style={{ color: GREEN }}>distance</span>
-            <span>.</span>
+            <span>Bringing Family&nbsp;</span>
+            <span style={{ color: GREEN }}>Wealth</span>
+            <span>&nbsp;Together.</span>
           </div>
         </div>
 

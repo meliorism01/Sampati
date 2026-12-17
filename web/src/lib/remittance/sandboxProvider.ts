@@ -137,7 +137,7 @@ function computeSandboxFeeMinor(
 
 export class SandboxIndiaRemittanceProvider implements RemittanceProvider {
   readonly providerCode = "sandbox-remit-in";
-  readonly displayName = "Sobre Sandbox Remittance Adapter (SIMULATED)";
+  readonly displayName = "Sampati Sandbox Remittance Adapter (SIMULATED)";
   readonly isSandbox = true;
 
   getSupportedCurrencies(): string[] {

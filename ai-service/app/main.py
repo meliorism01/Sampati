@@ -23,7 +23,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="Sobre India AI & OCR Service",
+    title="Sampati India AI & OCR Service",
     version="1.0.0",
     description="Dedicated Indian GST receipt extraction and NRI intent parsing using local Qwen3-VL-2B-Instruct weights.",
     lifespan=lifespan,

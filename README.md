@@ -1,6 +1,6 @@
-# Sobre — India NRI Family Financial Management Platform
+# Sampati — Bringing Family Wealth Together.
 
-**Sobre** is an India-focused NRI family wallet and cross-border financial management platform. It enables Non-Resident Indians (NRIs) abroad and their family members in India to coordinate remittances, purpose-based INR budgeting envelopes, recurring household obligations, Indian GST receipt scanning, and natural-language spending analytics on top of an authoritative **local PostgreSQL double-entry ledger**.
+**Sampati** *(Sanskrit: wealth, prosperity, and abundance)* is an India-focused NRI family wallet and cross-border financial management platform. It enables Non-Resident Indians (NRIs) abroad and their family members in India to coordinate remittances, purpose-based INR budgeting envelopes, recurring household obligations, Indian GST receipt scanning, and natural-language spending analytics on top of an authoritative **local PostgreSQL double-entry ledger**.
 
 ---
 
@@ -10,18 +10,18 @@
 - **14 Purpose-Based Indian Envelopes:** Household Essentials, Groceries, Education, Healthcare, Rent & Housing, Utilities, Insurance, EMIs & Loans, Transportation, Emergency Fund, Savings, Personal Expenses, Property Maintenance, and custom categories—with monthly budgets, spending limits, lock/unlock controls, and envelope-to-envelope transfers.
 - **Role-Aware NRI & Indian Family Views:** Supports `NRI_SENDER`, `INDIAN_RECIPIENT`, `HOUSEHOLD_ADMIN`, and `DEPENDANT` permissions across NRI Sender, Indian Family, and Shared Household dashboard views (`/dashboard`).
 - **Extensible Cross-Border Remittances (Sandbox):** Provider-independent `RemittanceProvider` architecture (`web/src/lib/remittance/provider.ts`), strict 12-state transfer lifecycle, **US → India (USD → INR)** and **UAE → India (AED → INR)** sandbox adapters, IFSC/UPI beneficiary management, simulated RBI/FEMA compliance checks, and idempotent webhook processing.
-- **Sobre-Native AI & OCR (`ai-service/`):** Dedicated FastAPI service using local **`Qwen/Qwen3-VL-2B-Instruct`** weights for:
+- **Sampati AI & OCR (`ai-service/`):** Dedicated FastAPI service using local **`Qwen/Qwen3-VL-2B-Instruct`** weights for:
   - **Indian GST Receipt OCR** (`POST /api/ai/receipts/extract`) extracting merchant, `GSTIN`, `CGST`, `SGST`, `IGST`, line items, and envelope suggestions with SHA-256 duplicate detection and mandatory human review before posting (`POST /api/ai/receipts/[id]/confirm`).
   - **Natural-Language NRI Intent Verification** (`POST /api/ai/intents`) with deterministic RBAC/balance validation and explicit user confirmation for mutations.
 - **Recurring Bills & Goals:** Track electricity, water, internet, school/college fees, rent, insurance, EMIs, medical, and property maintenance (marked `PAID` only upon explicit payment reference + ledger debit).
-- **Optional Legacy Stellar Module:** Existing Soroban smart contracts (`contract/`) and testnet views remain preserved and isolated from INR domestic balances.
+- **Optional Legacy Stellar Module:** Existing Soroban smart contracts (`contract/`) inherited from the original codebase remain preserved and isolated from INR domestic balances.
 
 ---
 
 ## Repository Structure
 
 ```text
-Sobre/
+Sampati (Sobre)/
 ├── ai-service/            # FastAPI Qwen3-VL-2B-Instruct receipt OCR & intent parser
 ├── apps/mobile/           # Expo React Native client (WIP)
 ├── contract/              # Optional Stellar / Soroban smart contract workspace
@@ -52,7 +52,7 @@ Sobre/
    npm run db:migrate
    npm run db:seed
    ```
-2. **Start the Sobre Qwen3-VL AI Service (`127.0.0.1:8090`):**
+2. **Start the Sampati Qwen3-VL AI Service (`127.0.0.1:8090`):**
    ```powershell
    cd ai-service
    & "C:\Users\MANIK MEHRA\ordexa\ai-service\.venv\Scripts\python.exe" -m uvicorn app.main:app --host 127.0.0.1 --port 8090
@@ -84,3 +84,9 @@ Sobre/
   - [Provider Integration & Indian Compliance](docs/PROVIDER_INTEGRATION_AND_COMPLIANCE.md)
   - [Production-Readiness Gap Report](docs/PRODUCTION_READINESS_GAP_REPORT.md)
   - [PostgreSQL Backup & Restore](db/BACKUP_AND_RESTORE.md)
+
+---
+
+## Attribution & Heritage
+
+Sampati is built upon and adapted from the inherited **Sobre** open-source shared family wallet codebase and design system, retaining all existing third-party dependencies, licenses, and notices in `web/package-lock.json`, `apps/mobile/package-lock.json`, and `contract/Cargo.lock`.

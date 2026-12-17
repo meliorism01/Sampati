@@ -133,7 +133,7 @@ export default function IndiaNriDashboardPage() {
       <div className="sobre-app">
         <SiteHeader variant="app" />
         <main className="flex-1 flex items-center justify-center text-sm" style={{ color: "var(--sobre-text-2)" }}>
-          Loading Sobre India NRI workspace…
+          Loading Sampati NRI workspace…
         </main>
       </div>
     );
@@ -156,10 +156,10 @@ export default function IndiaNriDashboardPage() {
             style={{ padding: 32, borderRadius: 16, boxShadow: "var(--sobre-shadow-sm)" }}
           >
             <h1 className="font-serif" style={{ fontSize: 26 }}>
-              Sign in to your Sobre
+              Sign in to Sampati
             </h1>
             <p className="text-sm" style={{ color: "var(--sobre-text-2)" }}>
-              Authenticate with your local Sobre NRI or Indian family account to view your
+              Authenticate with your local Sampati NRI or Indian family account to view your
               household envelopes and double-entry ledger.
             </p>
             <div className="flex justify-center gap-3 pt-1">
@@ -286,7 +286,7 @@ export default function IndiaNriDashboardPage() {
           >
             <h1 className="font-serif flex items-center gap-2" style={{ fontSize: 24 }}>
               <Plus className="w-5 h-5" style={{ color: "var(--sobre-primary)" }} /> Create Your
-              Indian Family Sobre
+              Family Household
             </h1>
             <p className="text-sm" style={{ color: "var(--sobre-text-2)" }}>
               Provisions an INR double-entry ledger and all 14 purpose-based Indian envelopes.

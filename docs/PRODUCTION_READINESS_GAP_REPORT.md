@@ -1,6 +1,6 @@
-# Production-Readiness Gap Report
+# Sampati — Production-Readiness Gap Report
 
-To promote Sobre from its working local India-NRI prototype to a regulated production deployment, the following external dependencies and hardening steps are required:
+To promote Sampati from its working local India-NRI prototype to a regulated production deployment, the following external dependencies and hardening steps are required:
 
 ## 1. Regulated Remittance & Payout Partners (BLOCKING FOR LIVE FUNDS)
 - **US -> India Corridor:** Onboard with a licensed US Money Services Business / Cross-Border API provider (e.g., Wise Platform, Nium, Currencycloud, or sponsor bank + AD-I Indian correspondent), obtain sandbox & production API keys, and implement a live `RemittanceProvider` adapter alongside webhook signature verification (HMAC/RSA).

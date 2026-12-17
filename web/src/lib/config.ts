@@ -35,7 +35,7 @@ export const LAUNCHER_CONTRACT_ID =
  *  `LOGO_FILENAME` is the bare name (no leading slash) so Node-side
  *  callers (OG image) can `join(process.cwd(), "public", ...)`.
  *  `LOGO_SRC` is the browser-facing HTTP path for `<Image src>` etc. */
-export const LOGO_FILENAME = "newlogo.svg";
+export const LOGO_FILENAME = "sampati-logo.svg";
 export const LOGO_SRC = `/${LOGO_FILENAME}`;
 
 /**

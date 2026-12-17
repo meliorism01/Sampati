@@ -32,15 +32,15 @@ const geistMono = Geist_Mono({
   weight: ["400", "500", "600"],
 });
 
-const TITLE = "Sobre — India NRI Family Financial Platform";
+const TITLE = "Sampati — Bringing Family Wealth Together.";
 const DESC =
-  "India-focused NRI family wallet and cross-border financial management platform. Purpose-based INR envelopes, double-entry ledger, US & UAE to India remittance workflows, and AI receipt intelligence.";
+  "Sampati is an India-focused NRI family financial management platform. Purpose-based INR envelopes, double-entry ledger, US & UAE to India remittance workflows, and AI receipt intelligence.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_ORIGIN),
   title: {
     default: TITLE,
-    template: "%s | Sobre",
+    template: "%s | Sampati",
   },
   description: DESC,
   icons: [{ rel: "icon", url: LOGO_SRC }],
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESC,
     url: APP_ORIGIN,
-    siteName: "Sobre",
+    siteName: "Sampati",
     type: "website",
   },
   twitter: {

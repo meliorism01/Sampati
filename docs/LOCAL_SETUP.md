@@ -1,4 +1,4 @@
-# Local Development Setup Guide
+# Sampati — Local Development Setup Guide
 
 ## Prerequisites
 - **Node.js** v20+ (`v24.15.0` verified) & **npm**

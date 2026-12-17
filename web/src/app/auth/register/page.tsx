@@ -80,14 +80,14 @@ export default function RegisterPage() {
             className="sobre-label inline-block mb-3"
             style={{ color: "var(--sobre-accent)" }}
           >
-            India NRI Onboarding
+            Sampati • Bringing Family Wealth Together
           </span>
 
           <h1
             className="font-serif"
             style={{ fontSize: 28, lineHeight: 1.15, marginBottom: 8 }}
           >
-            Create your Sobre account
+            Create your Sampati account
           </h1>
           <p style={{ fontSize: 14, color: "var(--sobre-text-2)", marginBottom: 22 }}>
             Onboard as an NRI sender abroad or a family recipient in India.

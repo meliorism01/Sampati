@@ -16,7 +16,7 @@
 - **Data Privacy & Retention:** Indian Digital Personal Data Protection Act (DPDPA) consent recording and PMLA transaction record retention (minimum 5 years).
 
 ### Responsibility Split
-- **Sobre Application:** Captures explicit user consent, FEMA purpose code, household/beneficiary metadata, enforces RBAC, stores audit trails, and reconciles settlement events into the household INR ledger. **Sobre is software, not a licensed bank or money transmitter.**
+- **Sampati Application:** Captures explicit user consent, FEMA purpose code, household/beneficiary metadata, enforces RBAC, stores audit trails, and reconciles settlement events into the household INR ledger. **Sampati is software, not a licensed bank or money transmitter.**
 - **Authorised Origin Remittance Provider:** Performs regulated sender KYC, funding collection (ACH/Wire/UAE FTS), FX execution, sanctions/AML screening, and regulatory reporting.
 - **Indian Payout Partner / AD Bank:** Performs FEMA settlement, IMPS/NEFT/UPI credit to Indian bank accounts, and statutory reporting in India.
 

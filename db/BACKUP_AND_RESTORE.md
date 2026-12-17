@@ -1,6 +1,6 @@
-# PostgreSQL Backup and Restore Guide
+# Sampati PostgreSQL Backup and Restore Guide
 
-Sobre uses PostgreSQL 18 on `127.0.0.1:5433` locally (data directory `.pgdata/`, database `sobre_in`, user `sobre`) and is configured via `DATABASE_URL` for seamless migration to managed PostgreSQL (RDS, Cloud SQL, Neon, etc.).
+Sampati uses PostgreSQL 18 on `127.0.0.1:5433` locally (data directory `.pgdata/`, database `sobre_in`, user `sobre`) and is configured via `DATABASE_URL` for seamless migration to managed PostgreSQL (RDS, Cloud SQL, Neon, etc.).
 
 ## Create a Logical Backup (`pg_dump`)
 

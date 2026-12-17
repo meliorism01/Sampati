@@ -1,4 +1,4 @@
-# Sobre India NRI Platform — API Reference
+# Sampati India NRI Platform — API Reference
 
 All routes live under `web/src/app/api/` unless marked `(AI Service)`. Session authentication uses the `HttpOnly` cookie `sobre_session`.
 

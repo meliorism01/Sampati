@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, type FormEvent } from "react";
 import { ArrowRight, Globe2, RefreshCw, Send, XCircle } from "lucide-react";
@@ -131,7 +131,7 @@ export function RemittancePanel({
         setError(json.error || "State transition failed.");
         return;
       }
-      setMessage(`Transfer transitioned: ${json.remittance.previousState} â†’ ${json.remittance.status}`);
+      setMessage(`Transfer transitioned: ${json.remittance.previousState} → ${json.remittance.status}`);
       await onRefresh();
     } catch {
       setError("Network error advancing sandbox transfer.");
@@ -159,8 +159,8 @@ export function RemittancePanel({
   return (
     <div className="space-y-6">
       <div className="rounded-xl bg-[#fffbeb] border border-[#f5e1a4] px-4 py-3 text-xs text-[#73520c]">
-        <strong>SANDBOX / SIMULATED REMITTANCE ENGINE:</strong> USâ†’India (USDâ†’INR) and
-        UAEâ†’India (AEDâ†’INR) transfers run on Sobre&apos;s deterministic sandbox adapter.
+        <strong>SANDBOX / SIMULATED REMITTANCE ENGINE:</strong> US→India (USD→INR) and
+        UAE→India (AED→INR) transfers run on Sampati&apos;s deterministic sandbox adapter.
         Completed sandbox transfers credit your local PostgreSQL double-entry INR ledger for
         household budgeting verification.
       </div>
@@ -199,8 +199,8 @@ export function RemittancePanel({
                   onChange={(e) => onCorridorChange(e.target.value as "US_IN" | "AE_IN")}
                   className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)] bg-white"
                 >
-                  <option value="US_IN">United States â†’ India (USD)</option>
-                  <option value="AE_IN">UAE â†’ India (AED)</option>
+                  <option value="US_IN">United States → India (USD)</option>
+                  <option value="AE_IN">UAE → India (AED)</option>
                 </select>
               </div>
               <div>
@@ -277,9 +277,9 @@ export function RemittancePanel({
                   onChange={(e) => setFemaCode(e.target.value as typeof femaCode)}
                   className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--sobre-border-strong)] bg-white"
                 >
-                  <option value="P1301">P1301 â€” Family Maintenance</option>
-                  <option value="P1302">P1302 â€” Education / Gift</option>
-                  <option value="P1306">P1306 â€” Medical Support</option>
+                  <option value="P1301">P1301 — Family Maintenance</option>
+                  <option value="P1302">P1302 — Education / Gift</option>
+                  <option value="P1306">P1306 — Medical Support</option>
                 </select>
               </div>
             </div>
@@ -318,7 +318,7 @@ export function RemittancePanel({
                   <div className="flex justify-between">
                     <span className="text-[var(--sobre-text-2)]">FX Rate ({quote.rate_type})</span>
                     <span className="tabular">
-                      1 {quote.source_currency} = â‚¹{Number(quote.exchange_rate).toFixed(2)}
+                      1 {quote.source_currency} = ₹{Number(quote.exchange_rate).toFixed(2)}
                     </span>
                   </div>
                   <div className="border-t border-[#dbe3dd] pt-2 flex justify-between text-base font-semibold text-[var(--sobre-text-1)]">
@@ -341,7 +341,7 @@ export function RemittancePanel({
               <div className="h-full flex flex-col justify-center items-center text-center py-8 text-sm text-[var(--sobre-text-2)]">
                 <p className="font-medium text-[#1b2721] mb-1">Extensible Corridor Architecture</p>
                 <p className="max-w-sm text-xs leading-relaxed">
-                  Request a live sandbox quote for USâ†’India or UAEâ†’India on the left. UK, Canada,
+                  Request a live sandbox quote for US→India or UAE→India on the left. UK, Canada,
                   Australia, Singapore, and Saudi Arabia corridors are configured as planned
                   extensible adapters.
                 </p>
@@ -379,7 +379,7 @@ export function RemittancePanel({
                   <td className="px-4 py-3">
                     <div className="tabular text-xs font-medium">{r.provider_transfer_ref}</div>
                     <div className="text-xs text-[var(--sobre-text-2)]">
-                      {r.corridor} â€¢ {formatIstDate(r.created_at)}
+                      {r.corridor} • {formatIstDate(r.created_at)}
                     </div>
                   </td>
                   <td className="px-4 py-3 tabular text-xs">
@@ -390,10 +390,10 @@ export function RemittancePanel({
                   </td>
                   <td className="px-4 py-3 text-xs">
                     <div>
-                      {r.funding_method} â†’ {r.payout_method}
+                      {r.funding_method} → {r.payout_method}
                     </div>
                     <div className="text-[var(--sobre-text-2)]">
-                      FEMA {r.fema_purpose_code} â€¢ {r.beneficiary_name || "Household Pool"}
+                      FEMA {r.fema_purpose_code} • {r.beneficiary_name || "Household Pool"}
                     </div>
                   </td>
                   <td className="px-4 py-3 text-xs">
@@ -401,7 +401,7 @@ export function RemittancePanel({
                       {r.status}
                     </span>
                     <div className="text-[11px] text-[var(--sobre-text-2)] mt-0.5">
-                      {r.compliance_status} {r.is_sandbox ? "â€¢ SANDBOX" : ""}
+                      {r.compliance_status} {r.is_sandbox ? "• SANDBOX" : ""}
                     </div>
                   </td>
                   <td className="px-4 py-3 text-xs">
