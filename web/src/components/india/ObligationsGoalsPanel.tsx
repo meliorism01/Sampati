@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, type FormEvent } from "react";
 import { CalendarClock, CheckCircle2, Target } from "lucide-react";
@@ -152,8 +152,8 @@ export function ObligationsGoalsPanel({
               <div>
                 <div className="font-medium text-sm">{ob.title}</div>
                 <div className="text-xs text-[var(--sobre-text-2)]">
-                  {ob.obligation_type} â€¢ {ob.frequency} â€¢ Due {formatIstDate(ob.next_due_date)}
-                  {ob.envelope_name ? ` â€¢ Envelope: ${ob.envelope_name}` : ""}
+                  {ob.obligation_type} • {ob.frequency} • Due {formatIstDate(ob.next_due_date)}
+                  {ob.envelope_name ? ` • Envelope: ${ob.envelope_name}` : ""}
                 </div>
               </div>
               <div className="flex items-center gap-3">

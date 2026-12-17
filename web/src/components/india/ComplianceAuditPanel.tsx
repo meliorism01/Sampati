@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
@@ -147,8 +147,8 @@ export function ComplianceAuditPanel({
                   </span>
                 </div>
                 <div className="text-[var(--sobre-text-2)] mt-1 tabular">
-                  {b.bank_name} â€¢ IFSC: {b.ifsc_code} â€¢ Acct: {b.account_number_masked}
-                  {b.upi_vpa ? ` â€¢ UPI: ${b.upi_vpa}` : ""}
+                  {b.bank_name} • IFSC: {b.ifsc_code} • Acct: {b.account_number_masked}
+                  {b.upi_vpa ? ` • UPI: ${b.upi_vpa}` : ""}
                 </div>
               </div>
             ))}
@@ -240,7 +240,7 @@ export function ComplianceAuditPanel({
                   <div>
                     <div className="font-medium text-sm">{m.full_name}</div>
                     <div className="text-[var(--sobre-text-2)]">
-                      {m.relationship_label} â€¢ {m.country_code} ({m.residency_status})
+                      {m.relationship_label} • {m.country_code} ({m.residency_status})
                     </div>
                   </div>
                   <span className="px-2 py-0.5 rounded bg-white border border-[var(--sobre-border)] font-medium">
@@ -316,11 +316,11 @@ export function ComplianceAuditPanel({
               {data.complianceRecords.map((c) => (
                 <div key={c.id} className="text-xs rounded-lg bg-[var(--sobre-surface-alt)] p-2.5 border border-[var(--sobre-border)]">
                   <div className="flex justify-between font-medium">
-                    <span>KYC: {c.kyc_status} â€¢ AML: {c.aml_status}</span>
+                    <span>KYC: {c.kyc_status} • AML: {c.aml_status}</span>
                     <span className="text-[#73520c]">{c.is_simulated ? "SIMULATED" : "LIVE"}</span>
                   </div>
                   <div className="text-[var(--sobre-text-2)] mt-0.5">
-                    Ref: {c.provider_compliance_ref || "N/A"} â€¢ Purpose: {c.fema_purpose_code || "N/A"}
+                    Ref: {c.provider_compliance_ref || "N/A"} • Purpose: {c.fema_purpose_code || "N/A"}
                   </div>
                 </div>
               ))}

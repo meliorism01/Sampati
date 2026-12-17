@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, type FormEvent } from "react";
 import { ArrowLeftRight, Lock, PlusCircle, Receipt, Unlock } from "lucide-react";
@@ -382,7 +382,7 @@ export function EnvelopesPanel({
                 required
                 value={expAmount}
                 onChange={(e) => setExpAmount(e.target.value)}
-                placeholder="â‚¹ Amount"
+                placeholder="₹ Amount"
                 className="w-full px-3 py-2 text-sm tabular rounded-lg border border-[var(--sobre-border-strong)]"
               />
               <select
@@ -481,7 +481,7 @@ export function EnvelopesPanel({
                   <td className="px-4 py-2.5 text-xs">{ex.spent_by_name}</td>
                   <td className="px-4 py-2.5 text-xs tabular">
                     {ex.payment_method}
-                    {ex.payment_reference ? ` â€¢ ${ex.payment_reference}` : ""}
+                    {ex.payment_reference ? ` • ${ex.payment_reference}` : ""}
                   </td>
                   <td className="px-4 py-2.5 text-right tabular text-xs font-semibold">
                     {formatMinor(ex.amount_minor, "INR")}

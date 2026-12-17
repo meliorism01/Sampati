@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { CheckCircle2, FileSearch, Sparkles, Upload } from "lucide-react";
@@ -256,7 +256,7 @@ export function AiAssistantPanel({
                   Status: {scanResult.status} (Ledger Posted: {String(scanResult.ledgerPosted)})
                 </span>
                 <span className="tabular text-[var(--sobre-text-2)]">
-                  Confidence: {(scanResult.extracted.confidence * 100).toFixed(0)}% â€¢{" "}
+                  Confidence: {(scanResult.extracted.confidence * 100).toFixed(0)}% •{" "}
                   {scanResult.extracted.latency_ms}ms
                 </span>
               </div>
@@ -320,8 +320,8 @@ export function AiAssistantPanel({
           <div className="flex flex-wrap gap-1.5">
             {[
               "How much did my family spend on healthcare this month?",
-              "Show all expenses above â‚¹2,000",
-              "Allocate â‚¹5,000 for Groceries",
+              "Show all expenses above ₹2,000",
+              "Allocate ₹5,000 for Groceries",
               "How much money is left for Education?",
             ].map((sample) => (
               <button
@@ -389,7 +389,7 @@ export function AiAssistantPanel({
               <div>
                 <div className="font-medium text-sm">{r.merchant_name || "Unparsed Merchant"}</div>
                 <div className="text-[var(--sobre-text-2)]">
-                  GSTIN: {r.gstin || "None"} â€¢ Model: {r.extraction_model} â€¢{" "}
+                  GSTIN: {r.gstin || "None"} • Model: {r.extraction_model} •{" "}
                   {r.suggested_category || "Other"}
                 </div>
               </div>
